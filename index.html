@@ -321,6 +321,7 @@ kbd {
 .drop button small {
   margin-left: auto;
   color: var(--mut);
+  flex: none;
 }
 main {
   display: flex;
@@ -937,6 +938,35 @@ footer span.bad:before {
 .bottomBtns {
   margin-top: 15px;
 }
+.areaNotice {
+  margin: 10px 0;
+  padding: 10px 12px;
+  background: #fff6e6;
+  color: #754408;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.areaNotice strong {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+.areaNotice > .row {
+  gap: 2px 12px;
+}
+.areaNotice span.row {
+  gap: 0;
+}
+.areaSource {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.areaSource summary {
+  cursor: pointer;
+  color: var(--deep);
+  padding: 4px 0;
+}
 #filters {
   padding: 13px 10px 12px;
   display: flex;
@@ -1244,6 +1274,9 @@ body.focus aside {
     min-width: 0;
     width: 100%;
   }
+  #results button {
+    height: 44px;
+  }
   .actions button,
   .actions .primary {
     height: 35px;
@@ -1285,8 +1318,44 @@ body.focus aside {
     bottom: 30px;
     left: 10px;
     width: min(375px, calc(100% - 20px));
-    max-height: 66%;
+    max-height: 55%;
     padding: 13px 16px;
+  }
+  #detail .stats {
+    margin: 8px 0;
+    padding: 7px 10px;
+  }
+  #detail .title {
+    position: sticky;
+    top: -13px;
+    z-index: 1;
+    background: white;
+    padding-top: 9px;
+    margin-top: -9px;
+  }
+  #detail .bottomBtns {
+    position: sticky;
+    bottom: -13px;
+    padding: 9px 0 12px;
+    margin: 6px 0 -13px;
+    background: white;
+    border-top: 1px solid var(--rule);
+  }
+  #detail .areaNotice {
+    margin: 6px 0;
+    padding: 7px 10px;
+  }
+  #detail .info,
+  #detail .areaSource {
+    margin: 4px 0;
+    line-height: 1.5;
+  }
+  #view:has(#detail:not([hidden])) #tools {
+    top: 69px;
+    bottom: auto;
+  }
+  #view:has(#detail:not([hidden])) #legend {
+    visibility: hidden;
   }
   .north {
     right: 19px;
@@ -1554,6 +1623,287 @@ body.focus aside {
 .review {
   overflow-wrap: anywhere;
 }
+/* Read-only, two-site comparison */
+#compare {
+  font-size: 13px;
+  font-weight: 620;
+  gap: 0;
+  color: var(--deep);
+  padding: 0 12px;
+}
+#compare svg { margin-right: 7px; }
+#detail .bottomBtns:has(#compareHere) {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr 1fr;
+  gap: 6px;
+}
+#detail .bottomBtns:has(#compareHere) button { padding-inline: 9px; }
+#comparison {
+  width: min(622px, calc(100% - 20px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  padding: 0;
+  --pad: 22px;
+}
+#cmpContent { padding: 0 var(--pad) 18px; }
+.cmpHead, .cmpFoot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cmpHead {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fff;
+  padding: 12px var(--pad);
+}
+#cmpTitle { margin-right: auto; }
+#cmpSwap { color: var(--teal); font-size: 13px; }
+#cmpSwap span { font: 20px/1 sans-serif; }
+#cmpClose { margin-right: -6px; }
+#cmpTable {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+#cmpTable th:first-child {
+  width: 18%;
+  color: #546871;
+  font-size: 13px;
+  font-weight: 500;
+}
+#cmpTable th, #cmpTable td { padding: 10px; }
+#cmpTable .cmp-distance td { text-wrap: balance; }
+#cmpTable .cmp-position td { word-break: keep-all; }
+#cmpTable th:first-child { padding-left: 4px; padding-right: 0; }
+#cmpTable thead th { padding: 0 4px 10px; }
+#cmpTable thead button {
+  height: auto;
+  min-height: 70px;
+  padding: 10px;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 630;
+  white-space: normal;
+  text-align: left;
+  gap: 2px;
+}
+#cmpTable small, #cmpOptions small {
+  display: block;
+  font-size: 12px;
+  color: #52686d;
+  font-weight: 500;
+}
+#cmpTable thead small { margin-bottom: 4px; }
+#cmpTable small b {
+  display: inline-block;
+  width: 20px;
+  line-height: 20px;
+  text-align: center;
+  color: white;
+  background: var(--teal);
+  border-radius: 5px;
+  margin-right: 3px;
+}
+#cmpB small b { background: #475e97; }
+#cmpTable tbody tr { border-top: 1px solid var(--rule); }
+#cmpTable .cmp-population { background: #edf8f5; }
+#cmpTable .cmp-population td { font-weight: 660; color: #0a6559; font-size: 17px; }
+#cmpStatus {
+  margin-top: 5px;
+  border-top: 1px solid var(--edge);
+  padding: 13px 0 2px;
+  font-size: 15px;
+  font-weight: 620;
+}
+#cmpRetry { color: var(--teal); margin-left: 6px; }
+#comparison .cmpNote { margin: 3px 0 14px; color: #556970; font-size: 13px; }
+.cmpFoot { justify-content: flex-end; flex-wrap: wrap; gap: 8px; font-size: 13px; color: #52686d; }
+.cmpChoices { display: flex; align-items: center; flex: 1; min-width: 270px; gap: 8px; }
+#cmpHint { flex: 1; }
+.cmpChoices label { display: flex; align-items: center; gap: 5px; color: var(--deep); cursor: pointer; min-height: 30px; }
+.cmpFoot button { padding: 0 12px; gap: 5px; }
+@media (max-width: 570px) {
+  .cmpChoices { flex-basis: 100%; }
+  .cmpFoot button { flex: 1; padding: 0 5px; }
+}
+.cmpPick { display: flex; flex-direction: column; gap: 10px; }
+#cmpSearch { width: 100%; font-size: 16px; min-height: 40px; padding: 0 10px; }
+#cmpOptions { overflow: auto; max-height: 54dvh; padding: 4px; }
+#cmpOptions [data-choice] {
+  height: auto;
+  min-height: 55px;
+  width: 100%;
+  padding: 9px 8px;
+  text-align: left;
+  justify-content: flex-start;
+  gap: 10px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  border: 0;
+}
+#cmpOptions [aria-pressed=true] { background: var(--pale); }
+#cmpOptions .row { justify-content: center; margin: 10px auto; }
+@media (max-width: 570px) {
+  #compare { padding: 0 9px; font-size: 12px; }
+  #compare span { display: none; }
+  #compare svg { margin-right: 4px; width: 15px; }
+  #comparison { --pad: 12px; font-size: 13px; }
+  .cmpHead { padding-block: 7px; }
+  #cmpTitle { font-size: 17px; }
+  #cmpTable th:first-child { width: 64px; font-size: 12px; }
+  #cmpTable th, #cmpTable td { padding: 8px 5px; }
+  #cmpTable thead th { padding-inline: 2px; }
+  #cmpTable thead button { font-size: 14px; padding: 6px; min-height: 64px; }
+  #cmpTable .cmp-population td { font-size: 14px; }
+  #cmpTable small { font-size: 11px; }
+  #cmpStatus { font-size: 14px; padding-top: 10px; }
+  #comparison .cmpNote, .cmpFoot { font-size: 12px; }
+  #cmpContent { padding-bottom: 12px; }
+}
+@media (max-width: 380px) {
+  #compare svg { display: none; }
+  .siteEdition #extent button { padding-inline: 7px; }
+}
+
+/* Local list and file review */
+#listTools { padding: 12px 13px 0; }
+#listTools label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 10px;
+  background: #f6f9f9;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  color: var(--mut);
+}
+#listTools label:focus-within { box-shadow: 0 0 0 2px #0b847525; border-color: var(--teal); }
+#listTools input {
+  background: transparent;
+  color: var(--ink);
+  width: 100%;
+  min-width: 0;
+  padding: 7px 0;
+  border: 0;
+  outline: 0;
+  font-size: 13px;
+}
+#listResult { color: var(--deep); font-size: 12px; margin-top: 6px; }
+#modal:has(.maintenance) {
+  width: min(620px, calc(100vw - 22px));
+  max-width: none;
+  max-height: 96dvh;
+  padding: 21px 24px;
+}
+#modal:has(.maintenance) .title { margin-bottom: 6px; }
+.sourceFile, .auditHeading, .auditFoot, #reviewPaging {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sourceFile { font-size: 13px; color: #526b73; gap: 6px; }
+.sourceFile span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sourceFile svg { color: var(--teal); width: 16px; flex: none; }
+.scopeNote { font-size: 13px; margin-bottom: 13px; }
+.scopeNote strong { color: #9b451b; }
+.auditTabs {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 7px;
+}
+.auditTabs button {
+  height: 43px;
+  font-size: 13px;
+  background: #f7f9f9;
+  color: #334951;
+  padding: 0;
+  border-color: #e3e9e8;
+}
+.auditTabs b { margin-left: 2px; vertical-align: middle; font-size: 18px; font-weight: 650; }
+.auditTabs [data-kind-filter="add"] b {color: var(--teal)}
+.auditTabs [data-kind-filter="update"] b {color: #255997}
+.auditTabs :is([data-kind-filter="error"],[data-kind-filter="remove"]) b {color: #ad411e}
+.auditTabs button:is([aria-pressed=true],:hover:not(:disabled)) {
+  border-color: var(--teal);
+  background: var(--pale);
+  color: var(--deep);
+}
+.auditHeading { font-size: 13px; min-height: 42px; }
+.auditHeading strong { margin-right: auto; }
+.maintenance .link { font-size: 13px; padding: 0; }
+#reviewList {
+  max-height: min(45vh,380px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--rule);
+}
+[data-review-row] {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  padding: 10px 0;
+  font-size: 13px;
+  color: #425a63;
+  overflow-wrap: anywhere;
+}
+[data-review-row]+[data-review-row] {border-top: 1px solid var(--rule)}
+[data-review-row]>span {background:#edf1f3; color:#475c68; border-radius:5px; padding:2px 7px; font-size:12px; flex:none}
+[data-review-row=add]>span {background:var(--pale);color:var(--deep)}
+[data-review-row=update]>span {background:#eaf2ff;color:#214f88}
+:is([data-review-row=error],[data-review-row=remove])>span {background:#fff1e9;color:#a93e12}
+[data-review-row=error]>div>div {color:#9d421e}
+[data-review-row] b {color:var(--ink); font-size:14px; margin-right:9px}
+[data-review-row] small {color:#62757f; font-size:12px}
+.skipUpdates [data-review-row=update]>span::after { content: '已跳过'; display:block }
+#reviewPaging {justify-content:center; padding:6px 0; font-size:12px}
+#reviewPaging button {height:28px; font-size:12px}
+.auditFoot {justify-content:flex-end; margin-top:12px; gap:8px}
+.auditFoot #current {margin-right:auto}
+#auditNotice:not(:empty) {font-size:12px; margin-top:8px; color:var(--deep)}
+@media (max-width:560px) {
+  #modal:has(.maintenance) {padding:12px 14px 15px}
+  .maintenance .scopeNote {line-height:1.45;margin:7px 0 10px}
+  .auditTabs {gap:5px}
+  .auditTabs button {height:50px; flex-direction:column; line-height:1.15; gap:2px; font-size:12px}
+  .auditTabs b {display:block;font-size:16px; margin-top:2px}
+  .auditHeading {min-height:35px;gap:6px}
+  .auditHeading .link {font-size:12px}
+  [data-review-row] {gap:7px;padding:7px 0}
+  [data-review-row]>span {padding:2px 5px}
+  #reviewList {max-height:min(32dvh,300px)}
+  .auditFoot {flex-wrap:wrap;gap:6px}
+  .auditFoot button {font-size:13px;padding:0 9px}
+  .auditFoot:has(#retry) #current {order:-1;flex-basis:100%;height:26px;justify-content:start}
+  .maintenance .applyUpdates {margin:10px 0 7px}
+  .maintenance .link {font-size:12px}
+  #listTools input {font-size:14px}
+}
+
+
+#filterHint { font-size: 12px; color: var(--deep); margin: 0 0 6px; }
+.changeWarning { color: #8b4114; font-size: 13px; background: #fff5e8; padding: 7px 10px; border-radius: 6px; line-height: 1.5; }
+#listTools input:focus { border: none; }
+@media (max-width:560px) {
+  #edit .formBtns {
+    position: sticky;
+    bottom: -14px;
+    background: white;
+    padding: 10px 0 14px;
+    margin-bottom: -14px;
+  }
+  #edit input, #edit textarea { scroll-margin-bottom: 70px; }
+}
+
+#tapHint { font-size: 12px; color: #526b73; }
+.auditHeading #tapHint:not([hidden]) { margin-right: auto; }
+.auditHeading:has(#tapHint:not([hidden])) strong { margin-right: 0; }
+@media (max-width:390px) { .auditHeading {flex-wrap:wrap; row-gap:0} }
 
 #layerProgress {
   position: absolute; top: 68px; right: 20px; padding: 6px 12px; max-width: 232px;
@@ -1573,7 +1923,9 @@ body.focus aside {
   <button id="import" title="导入 Excel"><i data-i="file-spreadsheet"></i><span>导入 Excel</span></button>
   <div class="anchor"><button id="export" title="导出" aria-expanded="false"><i data-i="download"></i><span>导出</span><i class="small" data-i="chevron-down"></i></button>
   <div class="drop" id="output" hidden>
-   <button id="image"><i data-i="image"></i>当前地图 PNG</button><button id="sheet"><i data-i="sheet"></i>标记清单 Excel</button><button id="backup"><i data-i="archive"></i>备份全部数据</button><button id="restore"><i data-i="folder-open"></i>恢复备份</button>
+   <button id="image"><i data-i="image"></i>当前地图 PNG</button>
+   <button id="report" aria-haspopup="dialog"><i data-i="map"></i>选址汇报 PNG</button>
+   <button id="sheet"><i data-i="sheet"></i>标记清单 Excel</button><button id="backup"><i data-i="archive"></i>备份全部数据</button><button id="restore"><i data-i="folder-open"></i>恢复备份</button>
   </div></div>
   <button id="add" aria-label="添加标记" title="添加标记" class="primary"><i data-i="plus"></i><span>添加标记</span></button>
  </div>
@@ -1600,7 +1952,10 @@ body.focus aside {
    </section>
    <section class="more"><button id="more" class="plain"><i data-i="settings-2"></i>底图设置<i data-i="chevron-down"></i></button><div id="baseChoices" hidden></div></section>
   </div>
-  <div id="marks" class="scroll" hidden><div id="siteIntro" hidden></div><div id="filters"></div><div id="records"></div></div>
+  <div id="marks" class="scroll" hidden><div id="siteIntro" hidden></div><div id="listTools">
+    <label> <i data-i="search"></i><input type="search" id="listQuery" placeholder="搜索名称、公司、业务线或 ID" aria-label="搜索我的标记" autocomplete="off"></label>
+    <div id="listResult" aria-live="polite" hidden></div>
+   </div><div id="filters"></div><div id="records"></div></div>
   <footer><span id="saveStatus"></span><button id="about" class="plain"><i data-i="info"></i>数据说明</button></footer>
  </aside>
  <div id="view">
@@ -1608,6 +1963,7 @@ body.focus aside {
   <div class="topTools">
    <button id="fold" class="icon plate" aria-label="切换侧栏" title="展开或收起图层"><i data-i="panel-left-close"></i></button>
    <div id="extent" class="plate"><button id="sites" hidden>工区分布</button><button id="urban">主城区</button><button id="entire">全市</button></div>
+   <button id="compare" class="plate" aria-haspopup="dialog" aria-label="选址对比"><svg width="17" height="17" viewBox="0 0 18 18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1.5" y="3" width="5.5" height="12" rx="1.5"/><rect x="11" y="3" width="5.5" height="12" rx="1.5"/></svg><span>选址</span>对比</button>
   </div>
   <div class="north" title="正北朝上">N<svg viewBox="0 0 26 29"><path fill="#263d45" d="M13 0 25 28 13 21 1 28Z"/><path fill="#fff" stroke="#263d45" stroke-linejoin="round" d="M13 2 24 26 13 20Z"/></svg></div>
   <div id="tools"><div class="plate"><button id="full" class="icon" title="专注模式" aria-label="专注模式"><i data-i="maximize"></i></button></div>
@@ -1624,6 +1980,13 @@ body.focus aside {
 </main>
 <div id="load">正在打开西安地图…</div>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<dialog id="comparison" aria-labelledby="cmpTitle">
+ <div class="cmpHead"><h3 id="cmpTitle">选址对比</h3>
+  <button id="cmpSwap" class="plain"><span aria-hidden="true">⇄</span>交换</button>
+  <button id="cmpClose" class="icon" aria-label="关闭对比"><i data-i="x"></i></button>
+ </div>
+ <div id="cmpContent"></div>
+</dialog>
 <div id="saveWarning" role="alert" hidden><span id="saveText"></span><div><button id="saveCopy">导出备份</button><button id="saveRetry" class="primary">重试保存</button></div></div>
 <div id="toast" role="status" hidden></div>
 <input type="file" hidden id="file" accept=".xlsx,.xls,.csv"><input type="file" hidden id="restoreFile" accept=".json">
@@ -1877,7 +2240,7 @@ SOFTWARE.
 </script>
 <script>'use strict';
 const layerManifest={"core":[-21000,-10000,12000,16000],"layers":[{"file":"outer-roads--2--1-3189e787b1a5.js","box":[-40410,-20045,-14892,2649],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3--1-7afb81ed182b.js","box":[-57489,-19273,-30594,1109],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1--2-9a7c4745c9e0.js","box":[15450,-37125,37997,-17268],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1--1-74368ba80956.js","box":[15773,-18613,36173,339],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0--1-54f6b46ee358.js","box":[-1481,-20197,30388,1043],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0-0-77e2653d5b59.js","box":[-331,-1244,19255,22129],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3--2-f38e84dadac4.js","box":[52015,-37758,72423,-14644],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2--2-220a062c2562.js","box":[34075,-36981,57625,-16399],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1--3-ed8c8d5279b0.js","box":[13347,-55692,38445,-34064],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0--3-9c447fdc90ec.js","box":[-1293,-54536,21138,-32154],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0--2-1d67ed38911e.js","box":[-1015,-39385,21129,-15250],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1--1-40024c7185d3.js","box":[-19363,-20626,2056,-10004],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0-2-af17401a5bb9.js","box":[-1842,33453,17961,57861],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1-1-096b1efff306.js","box":[-18875,17181,1977,35866],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2--3-cb2e59c3d096.js","box":[33157,-56401,55597,-32687],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0-1-cd0fdbbb8b60.js","box":[-729,17277,18138,44498],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4-0-6ec9d3be20b1.js","box":[67963,1581,88907,20653],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4-1-89da970e256b.js","box":[72011,16651,91661,36487],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8--1-995a6572acd8.js","box":[-148831,-17675,-123782,-137],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3--2-65e596afbd68.js","box":[-57807,-40827,-34412,-16039],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2-0-097249c8193b.js","box":[-38476,-1035,-17400,18901],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0-3-d7a0965d3e90.js","box":[1264,53015,18077,71432],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1-4-3e85243e7618.js","box":[17751,71455,34053,75583],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1-3-3ce76c13bedc.js","box":[17453,50521,36664,72480],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3-0-03b7e1f6718a.js","box":[52045,31,73974,17618],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3--1-a0ba7247d01f.js","box":[52927,-19780,70998,1152],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2--4-6425966c2433.js","box":[31411,-69833,58373,-52719],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3--3-092b501939fb.js","box":[51915,-57293,82261,-34132],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3-0-1eb40c7e02bc.js","box":[-57634,-2198,-32750,23545],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1--2-037280bc435a.js","box":[-21517,-39262,758,-17038],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4--4-716181ed5cae.js","box":[71159,-70523,90885,-53288],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-5--4-b8b9e303514c.js","box":[87540,-69428,97566,-54490],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4--2-e2130143fdc8.js","box":[71264,-37091,91117,-18783],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5--1-5609d9a918f9.js","box":[-96203,-19561,-71579,674],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5-0-9de93cee7912.js","box":[-102073,-985,-70675,19628],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2-1-4af092da5772.js","box":[-39145,16672,-16134,35611],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-5-1-5ae940dc4a2b.js","box":[89975,24293,92784,32846],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5--4-38d7c76ace55.js","box":[-90594,-76249,-70727,-49249],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5--3-26a5b6349818.js","box":[-91012,-55154,-70866,-35731],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4--3-88b378beb427.js","box":[-72539,-55100,-53037,-31991],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4--2-eac8a7435f58.js","box":[-75168,-40115,-49376,-13771],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0--4-1a7d3118730d.js","box":[-439,-70780,26500,-49339],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1--4-add9714ff29f.js","box":[16861,-71388,40142,-52882],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4--1-a46e2d2b89c6.js","box":[-74598,-21452,-49313,539],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3-2-92b47401c0dc.js","box":[-57059,33222,-36182,57012],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8--2-9c707e672232.js","box":[-131878,-36770,-124182,-17664],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7--3-7ec53a29cf08.js","box":[-126722,-56886,-106327,-35842],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7--2-64960c4c154c.js","box":[-127993,-36129,-102598,-16794],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7--4-40af1ea32b35.js","box":[-127013,-70973,-107413,-51163],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8--4-3e4bb60ff66d.js","box":[-133453,-65582,-126227,-56157],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5-4-4a66b1d2a6cc.js","box":[-89488,70833,-73013,77137],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4-3-e663dbecf7ba.js","box":[-73014,56993,-55363,72638],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3--4-2e7e3ef1a1c9.js","box":[50839,-66934,74762,-52438],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7--1-9ba976796d61.js","box":[-127175,-20038,-103415,1251],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6--1-ebc461636d0a.js","box":[-121771,-19075,-84279,2262],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4-0-39cf5f698ae4.js","box":[-80605,-774,-38031,21075],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3-1-0ab11d398927.js","box":[-55611,12523,-34217,36021],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2--2-6fbb34d97c45.js","box":[-40432,-37719,-16100,-16131],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1-0-ff07d1f8e913.js","box":[16121,-3102,37953,19975],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1--3-883035d2d749.js","box":[-22064,-54616,837,-34850],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-0-4-b2449f9ac855.js","box":[13366,67033,17892,79798],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4-3-98a1cf4c658d.js","box":[72203,50024,89601,71949],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4-2-b8b6c1beda67.js","box":[67797,33701,90455,54535],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3-1-5c7cf8f5901e.js","box":[54006,17521,73694,35989],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2-1-724e4dfed1dd.js","box":[35477,17876,63236,38476],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1-1-e8fd2471426d.js","box":[15578,13606,36449,35865],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5--2-27663e70cad5.js","box":[-91380,-37417,-69694,-16724],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"core-parks-4b9119bb7e9a.js","box":[-22598,-11961,12955,17321],"kind":"land","outer":false,"minZoom":0,"maxZoom":null},{"file":"outer-overview-land-96300a874a16.js","box":[-146687,-75443,112793,100204],"kind":"land","outer":true,"minZoom":0,"maxZoom":0.009},{"file":"outer-land-1--1-dd0d5d44378a.js","box":[17088,-18209,36804,679],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2-0-6ae08b20bc7f.js","box":[-36068,-2256,-18213,31400],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0--1-ae9ff17b2be8.js","box":[-557,-21968,17914,244],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0-0-868c3721b349.js","box":[-558,-692,17838,18599],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3-0-cacb49f8b31a.js","box":[-59608,-79,-30063,22742],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0-1-a86aaa08887f.js","box":[-399,16265,18775,38094],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2--1-da6a4b767a43.js","box":[-37459,-18238,-17859,80],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1--1-0fea6a2a2169.js","box":[-18271,-20026,8161,-10023],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1--2-142f0a7063e4.js","box":[-21673,-36176,11801,-17541],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1--2-08b2126584b3.js","box":[12795,-37919,37509,-14943],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2--2-1560605e2043.js","box":[33228,-35603,55004,-18470],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0--2-a48844ee4387.js","box":[-161,-36058,18559,-16542],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4--2-85e98545b45a.js","box":[65596,-37397,92746,-5446],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3--4-4d07a8455993.js","box":[57936,-63691,62608,-57229],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0-3-6fcb757c7af5.js","box":[-1714,50274,19821,73809],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4-1-c8001907424f.js","box":[-74791,15662,-48519,37007],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1-0-4ce6e58a9c43.js","box":[15649,-4343,39604,19620],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4-0-8a5108deb478.js","box":[-78021,-70,-40100,23117],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3--1-2fd5c9152ef9.js","box":[-55057,-17807,-33445,-140],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1-1-1a9732d3971b.js","box":[-18654,16099,4972,48448],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1--3-e6053885e4cd.js","box":[12456,-53738,37546,-36411],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2-1-64fcb3598be8.js","box":[-38703,13423,-15896,39534],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5-0-0c743d8b69b6.js","box":[-94094,-199,-59608,25116],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2--2-cc90e1e3944f.js","box":[-38569,-38198,-17816,-17789],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5-2-3300e4ac9fc8.js","box":[89238,36051,96460,48731],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7--1-54db83811bf3.js","box":[-127640,-19906,-104688,2674],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3--2-18d6c6504023.js","box":[52367,-35614,74506,-15520],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5--4-2663cab96040.js","box":[-81559,-63588,-70756,-50969],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5--3-da54f837afc2.js","box":[-90028,-56702,-69357,-34535],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1-0-e45f135d22aa.js","box":[-17380,16007,-250,18205],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6--1-5689e2ee6cf3.js","box":[-120412,-23017,-87379,2799],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1--4-10e2a99187fb.js","box":[17989,-65524,36017,-53718],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0--3-dd06727d917a.js","box":[-5884,-52443,16694,-36058],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0--4-d19efb575b17.js","box":[-60,-65874,18019,-53376],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3--1-8eb355e65553.js","box":[53016,-29836,77892,1360],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1-1-303cd6df2272.js","box":[15599,13338,40400,42638],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4--2-c40e16206328.js","box":[-74249,-36183,-53981,-19245],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5--1-5ce5dd20e05e.js","box":[-97387,-24324,-70002,3905],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4--1-d68060f3f98e.js","box":[-72936,-18748,-55057,-593],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4--4-9989c1eb9db3.js","box":[-75591,-71068,-52990,-51851],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5--2-5e4451302793.js","box":[-89980,-39406,-71715,-16357],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3-1-8c76e222dd47.js","box":[-54392,14084,-33978,37264],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6-0-3fcb220febb3.js","box":[-109644,1132,-87887,22393],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3--2-84b233a31284.js","box":[-59213,-36128,-35285,-18117],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6--2-76236db9bbd6.js","box":[-106511,-32101,-89866,-15080],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1--3-82e1c8326d7f.js","box":[-22086,-58079,1747,-35564],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7--3-3ad9b43cae1f.js","box":[-125714,-60876,-103236,-39303],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6--3-dc1f84549cc8.js","box":[-109098,-50109,-89545,-39408],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8--4-7371a7d6192d.js","box":[-135214,-68744,-128215,-59093],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7--4-65545755c753.js","box":[-128303,-64960,-108302,-53976],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7-0-ad49f6387f76.js","box":[-129955,-4341,-107871,23046],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6--4-9cb45728516d.js","box":[-108597,-75443,-87695,-46738],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5--4-e99fa5384525.js","box":[90181,-57119,92525,-56123],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8-1-fb61a01705a2.js","box":[-131577,16890,-123123,36919],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7-1-f0b9600330ab.js","box":[-126290,13491,-106746,38082],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3--3-d4290468b5b1.js","box":[-54251,-54933,-33114,-35636],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4-2-17b45495a02f.js","box":[69295,35070,92684,58396],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6-1-65feeeae5b43.js","box":[-111513,13181,-86888,41513],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7--2-0d7780edc5d9.js","box":[-123411,-34838,-109464,-17366],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2-0-55cbc6a80857.js","box":[35501,-584,56120,21871],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2--4-0eb39afe6e1c.js","box":[35977,-73634,52945,-55739],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4-1-3afd65b87be3.js","box":[69423,13388,92789,38132],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5-1-11453363026a.js","box":[87491,11496,94607,36025],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4-0-26616c130e95.js","box":[67514,-1110,92560,21548],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4--1-186d982dbeb1.js","box":[65054,-22430,91044,3268],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5-0-3168dbf297ea.js","box":[80839,1707,112793,17624],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4-3-a83214061c47.js","box":[70448,51714,94458,74705],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3-3-edee7f2ec507.js","box":[53499,50245,73328,75219],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3-2-55f9b6a3ccbe.js","box":[48062,34188,83661,57806],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3-4-f7d0f8ac43f1.js","box":[56660,69159,70969,77513],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1-4-e31f6df28a35.js","box":[17892,67812,31009,79797],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1-3-1138e9b1497b.js","box":[15179,51457,39480,76757],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2-3-75c1d8d3d272.js","box":[32259,49652,56074,77201],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2-4-3ff5eba87b48.js","box":[31987,61561,53973,84488],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2-2-48aa5ec893ce.js","box":[34458,30275,55736,58048],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3-1-67b9fb2277a1.js","box":[51084,16979,73316,40195],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2-1-383025fac745.js","box":[35719,13012,58307,38971],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-1-2-fa59b493661a.js","box":[7527,30466,39415,53707],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3-0-50b60cfc7e53.js","box":[51104,-490,73245,18839],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2--1-9a4f16964f86.js","box":[35147,-18784,54475,1045],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0-2-7020d132b5ad.js","box":[-3688,30466,19055,53875],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-0-4-ff85cfe4a11a.js","box":[177,65777,20476,93575],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2-2-2f6abf228f83.js","box":[-39502,31135,-16565,56136],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1-2-ad40a279320a.js","box":[-25203,28402,8916,56401],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2-3-39dcd03da699.js","box":[-40131,53740,-13077,74500],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1-3-1a57e0fd4170.js","box":[-22694,54023,5378,73641],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1-4-b82432d632f6.js","box":[-18415,61191,1192,83384],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2-4-62b997f6aebc.js","box":[-25592,70659,-18688,77932],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4-2-abb1492ee127.js","box":[-72956,30853,-55185,59519],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3-2-080331d512cd.js","box":[-66041,24543,-32239,53959],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4-4-f9b0c9448ae9.js","box":[-75159,65825,-59825,88035],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3-3-54d9b08a7e38.js","box":[-58508,48679,-34776,84765],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4-3-10c18f86e631.js","box":[-68672,53912,-50724,73813],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2--3-9fa4ce68e694.js","box":[-37713,-55693,-15102,-35986],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5-1-337da042e59c.js","box":[-92523,17067,-70408,36841],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5-2-13ff1b0bc688.js","box":[-92982,34385,-68672,61949],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6-2-f4ea16d8bf02.js","box":[-111848,33232,-85085,62667],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5-3-6a2058f57fa9.js","box":[-93078,48841,-65118,77139],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--5-4-cc45bdd1ba5f.js","box":[-90817,61851,-67528,100204],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7-2-236ac1d4f2ce.js","box":[-127895,35694,-105903,52310],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7-3-af8568fb83e6.js","box":[-136667,48371,-102096,77557],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6-3-9cbdb385bb14.js","box":[-108485,52310,-88460,78545],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--6-4-4793075f2db5.js","box":[-112408,65860,-87435,91732],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8-3-5dc76d7ccdd9.js","box":[-146687,52944,-125059,75652],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8-0-15ff53fdcb80.js","box":[-133757,-4103,-122804,21876],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8-2-399ce68f835f.js","box":[-132817,36043,-122283,55836],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8-4-1168577e4480.js","box":[-130740,71214,-128086,74970],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--1--4-33b7c5e2de85.js","box":[-18345,-67064,104,-52658],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--2--4-cf083d501588.js","box":[-36226,-66588,-16380,-51750],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-2--3-8e0307410c16.js","box":[36597,-53741,54023,-36939],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-3--3-1b535228960a.js","box":[53479,-50506,72959,-36870],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3--4-23d685482c8a.js","box":[-54262,-60301,-35006,-48071],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--4--3-cf5dcd61ab22.js","box":[-72391,-57885,-52491,-33936],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4--3-9cd998bd6d62.js","box":[67220,-53466,97185,-34994],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5--3-183b15df056a.js","box":[89984,-53145,91784,-36441],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-5--2-59e13e7c2b17.js","box":[88661,-36053,91526,-24679],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"core-building--1-0-19ecf1ce4d42.js","box":[-6072,-38,54,6056],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1--1-e3bd7d929e43.js","box":[17996,-18013,33696,-408],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-0-0-3f6d54cf208a.js","box":[-28,-32,6061,6085],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--2-1-781bb82bb9de.js","box":[-12015,5970,-5958,12023],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-0--2-ad5318e055d3.js","box":[-15,-33204,15484,-18585],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1--1-9bc1ead7a1ae.js","box":[-17904,-17957,52,-10001],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-2--2-da68a146b5d1.js","box":[43274,-35360,53948,-25658],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--3--2-b8c0e14ddde4.js","box":[-17992,-9236,-11950,-5986],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--3--1-ddb64cb6a0ed.js","box":[-17390,-5999,-11954,0],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--2-2-de6bc704c77c.js","box":[-12011,11985,-5967,15978],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1-1-6c14a165505b.js","box":[-18029,18490,12,27552],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1--2-ec31da9955f0.js","box":[-17932,-32087,-73,-17951],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2--1-12598f7f96fb.js","box":[-33153,-18093,-18063,45],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2-0-a1a894ff2e92.js","box":[-35119,-68,-18245,18000],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-0-1-1154aecb3bcc.js","box":[-22,5964,6008,11914],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2--2-1fcb61f028eb.js","box":[-33021,-33274,-17960,-17896],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-0--1-b0776fe5e511.js","box":[-55,-17752,18019,-574],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-1--2-2b4e8b62b33a.js","box":[6004,-10318,11461,-5982],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building-0--1-1b0d0e198589.js","box":[-54,-6084,6089,48],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--1--1-0991c7a540b5.js","box":[-6043,-6030,37,44],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--2-0-6f3c5dea38d5.js","box":[-11952,-21,-5927,6007],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building-0-2-e71b170eb8b8.js","box":[-18,12192,6087,15979],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--1-1-748c9c8074b4.js","box":[-6027,5967,54,12006],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building-1-2-860926a49748.js","box":[5870,12024,11014,15132],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--1-2-74b3f8d08b34.js","box":[-5782,11984,2,15542],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--3-0-118c165a91af.js","box":[-41141,8879,-37153,15979],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-0-1-fece21be18df.js","box":[1300,18373,16414,31837],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1--2-3b58d3327155.js","box":[18903,-31853,33923,-17993],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--4--2-8abf17d7c27e.js","box":[-21002,-10080,-18023,-6432],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--5--1-94294396dcb3.js","box":[-84475,-3610,-78206,-175],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-1-0-2ba4002b14c7.js","box":[5966,-18,12007,6018],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--3--1-ce82d6a00afc.js","box":[-47850,-17732,-37505,-2798],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--3-2-4f18886cddb0.js","box":[-17503,11853,-11977,15990],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--3-1-949a371b1e92.js","box":[-17984,6315,-11924,12021],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--4-0-209111353edb.js","box":[-67454,1454,-54849,14258],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--4-1-963f267fe22e.js","box":[-68496,20170,-56498,22612],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--7-1-7ab50fec6c92.js","box":[-108563,33536,-108096,33843],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2-1-0c5107b51747.js","box":[-31138,17997,-17966,28396],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-1--1-42dead66a3cf.js","box":[5963,-6022,12053,196],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--4--2-6d708c391d65.js","box":[-66836,-34115,-66810,-34100],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-4--2-dd0c8cb96ae5.js","box":[74957,-26939,84785,-24150],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1-0-6bffafce2a39.js","box":[-15056,16042,-5115,17573],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1-1-a4f10e99b7c6.js","box":[18358,19161,31906,27611],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--2--1-75046f9a5b6c.js","box":[-12032,-5640,-5943,21],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--2--2-196b4d3e3d8b.js","box":[-12101,-10232,-6627,-6040],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-4-2-3f74f21265ba.js","box":[89432,41542,89734,42685],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-5-2-ecb1cd36dcda.js","box":[90139,42603,90897,45540],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--3-0-8174841410b5.js","box":[-17980,-11,-12112,5126],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--7--1-7f9b69bd46de.js","box":[-122765,-5869,-108119,-290],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-2--1-e857b954182e.js","box":[40032,-12092,40057,-12069],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1-0-77eab1a74bed.js","box":[18104,337,34610,13505],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-0-0-0951cc2773e8.js","box":[6916,73,17793,17085],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--6--2-f2a2d982a318.js","box":[-96253,-25592,-95622,-18322],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--4-1-df0e88e498b3.js","box":[-20836,6098,-17966,6394],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--4--1-f0d74762bf56.js","box":[-60964,-4716,-60938,-4690],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--6-0-7e2b34d30c46.js","box":[-107839,2062,-95266,12373],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--5--2-22697361113a.js","box":[-89463,-25697,-89435,-25670],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-3--3-dccd047a12e0.js","box":[60131,-45509,69700,-42532],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2-2-4c23b288fa08.js","box":[-31188,48599,-31174,48617],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--4-0-9bb45e112116.js","box":[-20955,896,-17997,5951],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--4--1-0f5ae46e1b35.js","box":[-21336,-5817,-18161,-3651],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building-0--2-2cd9e00e2048.js","box":[-62,-10039,6020,-5883],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"core-building--1--2-e7b33ecc903c.js","box":[-2782,-10117,71,-5941],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--7-0-948d6da7e18c.js","box":[-115024,2694,-114989,2742],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1--3-8f9d927fc793.js","box":[27028,-44816,27921,-42303],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-1-1-7ea00634547a.js","box":[6021,5990,10927,12018],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--6--3-664759594b69.js","box":[-104387,-46646,-103925,-46553],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building--4-2-8daa987a0f0e.js","box":[-21024,14275,-20854,14312],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--3--3-64091c872000.js","box":[-41991,-39986,-41929,-39949],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--6--1-3298b7b9ffb3.js","box":[-101433,-11038,-90271,-1396],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-2--1-2258d44918d9.js","box":[11915,-2378,12704,-699],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--3--2-b3006a8d2551.js","box":[-39285,-34196,-39262,-34174],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1--4-49f19546bd92.js","box":[-3086,-56241,-2877,-55783],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--3-1-e99dbaadfe73.js","box":[-52713,20499,-52521,20678],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--1--3-d494eb13d78e.js","box":[-6823,-45678,-6773,-45660],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-3--2-3d4d2af3ad3b.js","box":[54408,-25853,54463,-25802],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-1--4-bfacc0f2946c.js","box":[20370,-54648,20870,-54258],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--2--3-8932e240c223.js","box":[-23035,-37949,-22998,-37916],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--5--3-bf804528ce0b.js","box":[-78090,-53691,-78063,-53661],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--5--4-e0bd6f3d9686.js","box":[-82297,-60699,-82290,-60692],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building-3-1-4f482f3cf753.js","box":[71075,26628,71106,26658],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"outer-building--7--2-0ed50a391248.js","box":[-123347,-26104,-123271,-25976],"kind":"roads","outer":true,"minZoom":0.145,"maxZoom":null},{"file":"core-building-2-0-ab2ae350903c.js","box":[11976,969,12031,1023],"kind":"roads","outer":false,"minZoom":0.145,"maxZoom":null},{"file":"outer-land-4--4-686cab94bf2f.js","box":[77094,-62217,94157,-55750],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8--2-4d6cb099ea79.js","box":[-132672,-48094,-120884,-17991],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--3-4-408d5ec5d426.js","box":[-52697,71313,-51313,72965],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land-4-4-6a53e7dee12d.js","box":[75502,69794,86701,77114],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--7-4-e41e22a0f3f5.js","box":[-119850,70185,-112598,76932],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-land--8--1-ce9b19aaa73e.js","box":[-126231,-6687,-126055,-5430],"kind":"land","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-overview-roads-241280536362.js","box":[-138656,-72827,97988,80629],"kind":"roads","outer":true,"minZoom":0,"maxZoom":0.009},{"file":"outer-roads--3-3-b334ee59269a.js","box":[-55363,53591,-36259,72266],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7-1-423bd5537470.js","box":[-126413,17636,-115665,24518],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3--4-af2b3585cc71.js","box":[-56133,-75884,-35000,-49968],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1-0-68a2b076faa2.js","box":[-18047,16003,433,18908],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4-1-4eeac24ec526.js","box":[-73995,16584,-52498,36569],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2-0-9d82a270b8fc.js","box":[33953,-1261,54829,19554],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7-0-c310748397f0.js","box":[-126412,-2218,-106999,18445],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1-2-c2160c692c88.js","box":[-18609,31339,731,55094],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1-3-288c60f340f8.js","box":[-16338,53723,1264,80093],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-5-2-3bcf95bdf980.js","box":[89091,41169,93322,45850],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2--3-c79bb6104ef1.js","box":[-36003,-54011,-16636,-35199],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5-1-d42bb52413fd.js","box":[-86019,17090,-71675,36042],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5-2-728b04fbaea9.js","box":[-91995,34387,-72646,55807],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2-3-10cd6467cd64.js","box":[-36259,53193,-15592,71745],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2-4-cea1a59381c7.js","box":[-29420,68642,-25665,75843],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4-4-9219b7125ac7.js","box":[76948,68206,86740,80629],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2--4-c56e847597e9.js","box":[-37743,-72937,-8780,-52652],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3-2-ede636800399.js","box":[51247,35749,73865,62378],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-5--2-31cf88ea6a41.js","box":[89228,-33783,93911,-30038],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6-0-0ba6ca83daa5.js","box":[-109094,-1805,-88016,20037],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1--4-06f058df0b45.js","box":[-22694,-68176,1104,-52051],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4--4-93f5e463d169.js","box":[-75922,-65011,-53598,-53163],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3-4-dc2913be2256.js","box":[-51539,70073,-47074,74640],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6-3-3f23f264f35f.js","box":[-91180,59048,-89101,62592],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--5-3-2ee4d3f8e532.js","box":[-91162,55447,-87992,71224],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-4--3-7f8856317b68.js","box":[70000,-56782,92236,-35683],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2-2-68744acdb012.js","box":[30399,35844,53969,58109],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2--1-1a44d40af1ac.js","box":[35168,-23910,54549,349],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6--3-2040ea01db09.js","box":[-108330,-60830,-89351,-32290],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8-1-48744604c8c7.js","box":[-132049,22381,-125261,24020],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6--4-9768614df72e.js","box":[-114295,-67131,-89693,-53423],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8--3-b006cf80fbb7.js","box":[-129387,-53476,-124114,-35926],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6--2-4afa6bc197e5.js","box":[-110097,-35926,-87624,-13586],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2-3-8a06ce108fea.js","box":[32570,56565,53914,71588],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3-3-eef5f11c03d8.js","box":[53567,48133,73668,72268],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6-2-b0f751fb47f5.js","box":[-107958,35976,-91880,48051],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--2-2-4b561b8cd360.js","box":[-36245,35611,-25100,54361],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--3--3-cf4e75d512fb.js","box":[-56582,-54902,-34677,-31251],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-2-4-a5791f2b93a6.js","box":[36247,68773,50501,75488],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-5--3-e0213a243893.js","box":[88126,-52795,97988,-35894],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-1-2-23f3c9b57cc8.js","box":[17309,32239,36882,53725],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8-4-ad533792bc0a.js","box":[-129656,71655,-128220,74419],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7-2-5651acbc9b54.js","box":[-123606,47281,-107958,51585],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4-2-8c2bd7a74a41.js","box":[-72932,36563,-56044,51209],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7-3-25922e6fbcc4.js","box":[-127895,54546,-122080,55980],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8-3-63ef5c451f37.js","box":[-132180,55714,-126329,73802],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--4-4-212a4dc3b9e2.js","box":[-61126,72037,-59870,75461],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"core-streets-67999bce8960.js","box":[-23903,-19202,17789,18013],"kind":"roads","outer":false,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--6-1-79c1e0b976b3.js","box":[-110060,13831,-95517,27832],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--1-4-71a6fc0ac936.js","box":[-18387,74250,-15881,79163],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads-3-4-f9c41f5d3cfc.js","box":[56644,71583,71119,74092],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8-0-9e77ea710820.js","box":[-129270,-1236,-124241,16319],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--7-4-300ec0bda6bc.js","box":[-108441,72872,-107907,74071],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-roads--8-2-1eb63ade715b.js","box":[-129024,48678,-127530,50651],"kind":"roads","outer":true,"minZoom":0.009,"maxZoom":null},{"file":"outer-local-roads-44c55fce4038.js","box":[-35343,-33287,34928,30965],"kind":"roads","outer":true,"minZoom":0.073,"maxZoom":null},{"file":"core-local-roads-8682ec8cc147.js","box":[-22643,-19140,16326,20378],"kind":"roads","outer":false,"minZoom":0.073,"maxZoom":null}],"population":"population-29ea48f091cf.js","sheet":"sheet-0966fec62b6e.js"};
-const cityProfile={"name":"西安","core":[-21000,-10000,12000,16000],"overview":[-4650,3500,14900,15000],"compact":[-6040,3550,12100,16200],"anchors":{"west":{"x":-6800,"y":2900},"east":{"x":-3400,"y":6200}},"peerArea":"雁塔区","officeArea":"雁塔区","planArea":"莲湖区","snapshot":"2026-12-28","censusURL":"https://www.citypopulation.de/en/china/shaanxi/admin/","region":"陕西","annotated":true,"version":"277d1cc8addd23ad"};
+const cityProfile={"name":"西安","core":[-21000,-10000,12000,16000],"overview":[-4650,3500,14900,15000],"compact":[-6040,3550,12100,16200],"anchors":{"west":{"x":-6800,"y":2900},"east":{"x":-3400,"y":6200}},"peerArea":"雁塔区","officeArea":"雁塔区","planArea":"莲湖区","stationAreas":{"xa-plan-yuxiang":"玉祥门"},"comparisonDefaults":["xa-office-mindray","xa-plan-yuxiang"],"countNotes":{"xa-office-mindray":"为小学及初中业务合计，未拆分。"},"siteReferences":{"xa-office-mindray":"工区参考点","xa-office-digital":"园区参考点，楼栋待核实","xa-office-longqi":"龙旗科技园，楼座待核实"},"snapshot":"2026-12-28","censusURL":"https://www.citypopulation.de/en/china/shaanxi/admin/","region":"陕西","annotated":true,"version":"277d1cc8addd23ad"};
 const icons={"chevron-down":"<path d=\"m6 9 6 6 6-6\"/>","search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","x":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","file-spreadsheet":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","image":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21\"/>","sheet":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\" ry=\"2\"/><line x1=\"3\" x2=\"21\" y1=\"9\" y2=\"9\"/><line x1=\"3\" x2=\"21\" y1=\"15\" y2=\"15\"/><line x1=\"9\" x2=\"9\" y1=\"9\" y2=\"21\"/><line x1=\"15\" x2=\"15\" y1=\"9\" y2=\"21\"/>","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","folder-open":"<path d=\"m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2\"/>","plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","map-pin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","users-round":"<path d=\"M18 21a8 8 0 0 0-16 0\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3\"/>","map":"<path d=\"M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z\"/><path d=\"M15 5.764v15\"/><path d=\"M9 3.236v15\"/>","grid-3x3":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 9h18\"/><path d=\"M3 15h18\"/><path d=\"M9 3v18\"/><path d=\"M15 3v18\"/>","train-front":"<path d=\"M8 3.1V7a4 4 0 0 0 8 0V3.1\"/><path d=\"m9 15-1-1\"/><path d=\"m15 15 1-1\"/><path d=\"M9 19c-2.8 0-5-2.2-5-5v-4a8 8 0 0 1 16 0v4c0 2.8-2.2 5-5 5Z\"/><path d=\"m8 19-2 3\"/><path d=\"m16 19 2 3\"/>","settings-2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","panel-left-close":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m16 15-3-3 3-3\"/>","panel-left-open":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/><path d=\"m14 9 3 3-3 3\"/>","maximize":"<path d=\"M8 3H5a2 2 0 0 0-2 2v3\"/><path d=\"M21 8V5a2 2 0 0 0-2-2h-3\"/><path d=\"M3 16v3a2 2 0 0 0 2 2h3\"/><path d=\"M16 21h3a2 2 0 0 0 2-2v-3\"/>","minimize":"<path d=\"M8 3v3a2 2 0 0 1-2 2H3\"/><path d=\"M21 8h-3a2 2 0 0 1-2-2V3\"/><path d=\"M3 16h3a2 2 0 0 1 2 2v3\"/><path d=\"M16 21v-3a2 2 0 0 1 2-2h3\"/>","locate-fixed":"<line x1=\"2\" x2=\"5\" y1=\"12\" y2=\"12\"/><line x1=\"19\" x2=\"22\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"2\" y2=\"5\"/><line x1=\"12\" x2=\"12\" y1=\"19\" y2=\"22\"/><circle cx=\"12\" cy=\"12\" r=\"7\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","minus":"<path d=\"M5 12h14\"/>","crosshair":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"22\" x2=\"18\" y1=\"12\" y2=\"12\"/><line x1=\"6\" x2=\"2\" y1=\"12\" y2=\"12\"/><line x1=\"12\" x2=\"12\" y1=\"6\" y2=\"2\"/><line x1=\"12\" x2=\"12\" y1=\"22\" y2=\"18\"/>","building-2":"<path d=\"M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z\"/><path d=\"M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2\"/><path d=\"M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2\"/><path d=\"M10 6h4\"/><path d=\"M10 10h4\"/><path d=\"M10 14h4\"/><path d=\"M10 18h4\"/>","star":"<path d=\"M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z\"/>","eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","eye-off":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","circle-dot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","trash-2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","map-pin-plus":"<path d=\"M19.914 11.105A7.298 7.298 0 0 0 20 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 1.202 0 32 32 0 0 0 .824-.738\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M16 18h6\"/><path d=\"M19 15v6\"/>","undo-2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","move":"<path d=\"M12 2v20\"/><path d=\"m15 19-3 3-3-3\"/><path d=\"m19 9 3 3-3 3\"/><path d=\"M2 12h20\"/><path d=\"m5 9-3 3 3 3\"/><path d=\"m9 5 3-3 3 3\"/>","map-pinned":"<path d=\"M18 8c0 3.613-3.869 7.429-5.393 8.795a1 1 0 0 1-1.214 0C9.87 15.429 6 11.613 6 8a6 6 0 0 1 12 0\"/><circle cx=\"12\" cy=\"8\" r=\"2\"/><path d=\"M8.714 14h-3.71a1 1 0 0 0-.948.683l-2.004 6A1 1 0 0 0 3 22h18a1 1 0 0 0 .948-1.316l-2-6a1 1 0 0 0-.949-.684h-3.712\"/>","pointer":"<path d=\"M22 14a8 8 0 0 1-8 8\"/><path d=\"M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1\"/><path d=\"M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10\"/><path d=\"M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","navigation":"<polygon points=\"3 11 22 2 13 21 11 13 3 11\"/>","landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","trees":"<path d=\"M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z\"/><path d=\"M7 16v6\"/><path d=\"M13 19v3\"/><path d=\"M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5\"/>","university":"<path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M18 12h.01\"/><path d=\"M18 16h.01\"/><path d=\"M22 7a1 1 0 0 0-1-1h-2a2 2 0 0 1-1.143-.359L13.143 2.36a2 2 0 0 0-2.286-.001L6.143 5.64A2 2 0 0 1 5 6H3a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2z\"/><path d=\"M6 12h.01\"/><path d=\"M6 16h.01\"/><circle cx=\"12\" cy=\"10\" r=\"2\"/>","list-filter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","bus-front":"<path d=\"M4 6 2 7\"/><path d=\"M10 6h4\"/><path d=\"m22 7-2-1\"/><rect width=\"16\" height=\"16\" x=\"4\" y=\"3\" rx=\"2\"/><path d=\"M4 11h16\"/><path d=\"M8 15h.01\"/><path d=\"M16 15h.01\"/><path d=\"M6 19v2\"/><path d=\"M18 21v-2\"/>","route":"<circle cx=\"6\" cy=\"19\" r=\"3\"/><path d=\"M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15\"/><circle cx=\"18\" cy=\"5\" r=\"3\"/>","map-pin-house":"<path d=\"M15 22a1 1 0 0 1-1-1v-4a1 1 0 0 1 .445-.832l3-2a1 1 0 0 1 1.11 0l3 2A1 1 0 0 1 22 17v4a1 1 0 0 1-1 1z\"/><path d=\"M18 10a8 8 0 0 0-16 0c0 4.993 5.539 10.193 7.399 11.799a1 1 0 0 0 .601.2\"/><path d=\"M18 22v-3\"/><circle cx=\"10\" cy=\"10\" r=\"3\"/>","store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","square-arrow-out-up-right":"<path d=\"M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6\"/><path d=\"m21 3-9 9\"/><path d=\"M15 3h6v6\"/>","scan":"<path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","bike":"<circle cx=\"18.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"5.5\" cy=\"17.5\" r=\"3.5\"/><circle cx=\"15\" cy=\"5\" r=\"1\"/><path d=\"M12 17.5V14l-3-3 4-3 2 3h2\"/>","file-down":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\"/><path d=\"M14 2v4a2 2 0 0 0 2 2h4\"/><path d=\"M12 18v-6\"/><path d=\"m9 15 3 3 3-3\"/>","focus":"<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M3 7V5a2 2 0 0 1 2-2h2\"/><path d=\"M17 3h2a2 2 0 0 1 2 2v2\"/><path d=\"M21 17v2a2 2 0 0 1-2 2h-2\"/><path d=\"M7 21H5a2 2 0 0 1-2-2v-2\"/>","check-check":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","arrow-up-right":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","arrow-left":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","save":"<path d=\"M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7\"/><path d=\"M7 3v4a1 1 0 0 0 1 1h7\"/>"};
 // Only included in the local multi-file build. Data scripts work from both file: and HTTP.
 function createLayerLoader() {
@@ -2016,6 +2379,10 @@ function createLayerLoader() {
   return {
     refresh,
     gridFailed: () => failed.has(population),
+    loadPopulation(retry) {
+      if (retry) failed.delete(population);
+      return ensure(population);
+    },
     async ready() {
       while (true) {
         const needed = required().filter((f) => !loaded.has(f));
@@ -2743,6 +3110,17 @@ const sourceOf = (p) => sources.find((v) => v.id === p?.id);
 const unconfirmed = (p) => p?.x == null && p?.type === 1 && sourceOf(p)?.type === 1 && !!schematic(p);
 const unconfirmedAnchors = cityProfile.anchors || {};
 const schematic = (p) => unconfirmedAnchors[sourceOf(p)?.group];
+const stationLabel = (name) => name.endsWith('站') ? name : name + '站';
+// An area is bound to the original seed position, never to a display name or a zero distance.
+function areaStation(p) {
+  return p.type === 2 && cityProfile.stationAreas?.[p.id] && isReference(p)
+    ? cityProfile.stationAreas[p.id]
+    : null;
+}
+function movedFromSeed(p) {
+  const original = sourceOf(p);
+  return !!original && p.x != null && (original.x == null || dist(original, p) >= 1);
+}
 const markSize = (p) =>
   p.count ? String(p.count).replace(/^(\d+)(\+?)$/, (_, n, plus) => fmt(n) + plus) + ' 人' : '';
 function isReference(p) {
@@ -2784,7 +3162,10 @@ function siteHeadline() {
 }
 function siteRecord(p) {
   const type = p.type;
-  const info = unconfirmed(p)
+  const reference = areaStation(p);
+  const info = reference
+    ? '候选片区 · 以' + stationLabel(reference) + '为参考'
+    : unconfirmed(p)
     ? cityProfile.peerArea + ' · 楼宇待核实'
     : p.x == null
       ? '待定位'
@@ -2814,11 +3195,13 @@ function peerDetail(p) {
   $('detail').innerHTML =
     `<div class="title"><h3>${esc(p.name)}</h3><button id="hideDetail" class="icon" aria-label="关闭详情">${icon('x')}</button></div>
  <p class="note">竞品位置 · ${esc(cityProfile.peerArea)} · 分组示意</p>
- <div class="stats"><div><small>截图人数</small><b>${esc(markSize(p) || '未注明')}</b></div><div><small>业务线</small><b>${esc(p.business || '未注明')}</b></div></div>
+ <div class="stats"><div><small>${sourceOf(p)?.count === p.count ? '截图人数' : '标记人数'}</small><b>${esc(markSize(p) || '未注明')}</b></div><div><small>业务线</small><b>${esc(p.business || '未注明')}</b></div></div>
  <p class="info">${esc(p.note)}</p><p class="note">仅在区域总览中示意。核实楼宇后，可选点或搜索补齐位置。</p>
- <div class="row bottomBtns"><button id="shift" class="primary">补充位置</button><button id="modify">编辑</button><button id="remove" class="danger">删除</button></div>`;
+ <div class="row bottomBtns"><button id="compareHere" aria-haspopup="dialog">对比</button><button id="shift" class="primary">补充位置</button><button id="modify">编辑</button><button id="remove" class="danger">删除</button></div>`;
   $('detail').hidden = false;
+  $('detail').scrollTop = 0;
   act('hideDetail', closeDetail);
+  act('compareHere', () => openComparison(p));
   act('modify', () => edit(p));
   act('shift', () => pick(p));
   act('remove', () => removeMark(p));
@@ -2826,7 +3209,7 @@ function peerDetail(p) {
 }
 // Reserve space for labels before laying out streets, then paint the callouts above the map.
 // Coordinates are used for graphic layout only. Unconfirmed records stay unlocated.
-function siteLayer(g, block, exporting) {
+function siteLayer(g, block, exporting, free) {
   const hidden = new Set(),
     draw = [];
   if (!siteEdition || !state.pins || picking) return { hidden, paint: () => {} };
@@ -2891,19 +3274,34 @@ function siteLayer(g, block, exporting) {
     const [ax, ay] = screen(ref);
     if (ax < 0 || ax > W || ay < 0 || ay > H || (peers && cam.z > 0.12)) continue;
     const color = groupColors[key];
-    const title = own ? '现有工区' : plan ? '建议新拓' : '竞品 · 区域示意';
+    const station = plan && areaStation(rows[0]);
+    const title = own ? '现有工区' : station ? '候选片区' : plan ? '建议新拓' : '竞品 · 区域示意';
     const selected = rows.some((m) => m.id === active?.id);
     const group = rows.length === 1 ? rows[0] : { name: title, group: rows };
     if (!full && !compact) {
+      // At city scale the two schematic anchors overlap the office cluster.
+      // Account for these unlocated companies in the export legend instead.
+      if (exporting && cam.z < 0.012) continue;
       const w = cam.z < 0.012 ? 26 : 110;
-      block(ax, ay, w + 6, 32);
+      let tagX = ax, tagY = ay;
+      if (exporting) {
+        // These are unlocated records. Prefer nearby free space; when it is
+        // crowded the legend still explains their status without hiding pins.
+        const slots = [0, 12, 24, 36, 48].flatMap(d=>[[d,0],[-d,0],[0,d],[0,-d]]);
+        const position = slots.map(([dx,dy])=>[
+          clamp(ax+dx,w/2+7,W-w/2-7), clamp(ay+dy,19,H-19),
+        ]).find(([x,y])=>free(x,y,w+6,32));
+        if (!position) continue;
+        [tagX,tagY] = position;
+      }
+      block(tagX, tagY, w + 6, 32);
       draw.push(() => {
         g.save();
-        square(ax - w / 2, ay - 13, w, 26, 8, color, '#fff');
+        square(tagX - w / 2, tagY - 13, w, 26, 8, color, '#fff');
         label(
           cam.z < 0.012 ? String(rows.length) : '竞品示意 · ' + rows.length + ' 家',
-          ax,
-          ay,
+          tagX,
+          tagY,
           12,
           '#fff',
           600,
@@ -2917,12 +3315,13 @@ function siteLayer(g, block, exporting) {
     rows.forEach((p) => hidden.add(p.id));
     const isLeft = key === 'west' || own;
     const slim = compact || H < 650;
-    const rowH = plan ? (compact ? 23 : 32) : own ? (compact ? 22 : slim ? 37 : 42) : compact ? 20 : 26;
+    const rowH = plan ? (compact ? 23 : 32) + (station ? 16 : 0) : own ? (compact ? 22 : slim ? 37 : 42) : compact ? 20 : 26;
     const headH = compact ? 22 : 30;
     const h = headH + rows.length * rowH + (compact ? 3 : 7);
+    const numbered = exporting && own && rows.length > 1 && rows.length <= 3;
     const w = compact
       ? own
-        ? Math.min(161, W * 0.395)
+        ? numbered ? Math.min(184,W*0.51) : Math.min(161, W * 0.395)
         : plan
           ? 110
           : Math.min(133, W * 0.38)
@@ -2949,11 +3348,22 @@ function siteLayer(g, block, exporting) {
     }
     if (key === 'east' && x + w > W - 76 && y + h > H - 247) y = H - 255 - h;
     y = clamp(y, 73, H - h - (state.pop && isLeft ? 139 : 47));
+    // In compact exports the legend is below the map. Keep the office dots clear of the card.
+    if (exporting && compact && own) y = clamp(Math.max(...rows.map(m => screen(m)[1])) + 17, 8, H - h - 12);
     const lineX = x + w / 2 < ax ? x + w : x;
     const lineY = clamp(ay, y + 12, y + h - 12);
     block(x + w / 2, y + h / 2, w + 10, h + 10);
     block(ax, ay, 44, 44);
     block((lineX + ax) / 2, (lineY + ay) / 2, Math.abs(lineX - ax) + 3, Math.abs(lineY - ay) + 3);
+    // Link the clustered office dots to their individual rows without moving the coordinates.
+    const tags = numbered ? rows.map(m=>{
+      const [u,v]=screen(m);
+      const points=rows.map(screen);
+      const [dx,dy] = v===Math.min(...points.map(p=>p[1])) ? [0,-29]
+        : u===Math.max(...points.map(p=>p[0])) ? [32,0] : [-32,0];
+      block(u+dx,v+dy,27,27);
+      return {u,v,dx,dy};
+    }) : [];
     draw.push(() => {
       g.save();
       connect(lineX, lineY, ax, ay, color, peers);
@@ -2983,6 +3393,11 @@ function siteLayer(g, block, exporting) {
         g.strokeStyle = '#ad5a00';
         g.stroke();
       } else {
+        tags.forEach(({u,v,dx,dy},i)=>{
+          connect(u,v,u+dx,v+dy,color,false);
+          dot(u+dx,v+dy,10,color,'white',2);
+          label(String(i+1),u+dx,v+dy+1,12,'white',700,'center');
+        });
         for (const m of rows) {
           const [u, v] = screen(m);
           dot(u, v, compact ? 5 : 8, color, 'white', 2);
@@ -3023,22 +3438,29 @@ function siteLayer(g, block, exporting) {
         }
         if (active?.id === p.id) square(x + 3, top + 1, w - 6, rowH - 1, 3, '#e8f5f1');
         let size = plan ? (compact ? 13 : 16) : compact ? 11.5 : 13.5;
-        const mainY = base - (own && !compact ? 8 : 0) + 1;
+        const mainY = base - ((own && !compact) || station ? 8 : 0) + 1;
         const number = markSize(p).replaceAll(',', '').replace(' 人', '人');
+        if (numbered) {
+          dot(x+pad+7,mainY,7.5,color);
+          label(String(i+1),x+pad+7,mainY+0.5,10.5,'white',700,'center');
+        }
+        const inset=numbered ? 20 : 0;
         label(
           p.name,
-          x + pad,
+          x + pad + inset,
           mainY,
           size,
           '#1d3039',
           630,
           'left',
-          w - pad * 2 - (number ? (compact ? 50 : 67) : 0),
+          w - pad * 2 - inset - (number ? (compact ? 50 : 67) : 0),
         );
         if (number)
           label(number, x + w - pad, mainY, compact ? 10.5 : 13, color, 670, 'right', compact ? 49 : 71);
         if (own && !compact && p.business)
           label(p.business, x + pad, base + 9, 11.5, '#50636b', 440, 'left', w - 2 * pad);
+        if (station)
+          label('车站参考 · 楼宇待定', x + pad, base + 9, compact ? 10 : 11.5, '#87500c', 500, 'left', w - 2 * pad);
         hits.push({ x: x + w / 2, y: base, width: w / 2, height: rowH / 2, r: 0, item: p });
       }
       g.restore();
@@ -3198,7 +3620,7 @@ function packPins(points) {
 }
 let seq = 0,
   labels;
-function paint(g = ctx, ratio = map.width / W, exporting = false) {
+function paint(g = ctx, ratio = map.width / W, exporting = false, topInset = 0) {
   const { z } = cam,
     left = cam.x - W / 2 / z,
     top = cam.y - H / 2 / z,
@@ -3259,7 +3681,7 @@ function paint(g = ctx, ratio = map.width / W, exporting = false) {
     g.beginPath();
     a.rings.forEach(path);
   }
-  g.setTransform(ratio, 0, 0, ratio, 0, 0);
+  g.setTransform(ratio, 0, 0, ratio, 0, topInset * ratio);
   g.fillStyle = '#eeeee9';
   g.fillRect(0, 0, W, H);
   g.save();
@@ -3410,7 +3832,7 @@ function paint(g = ctx, ratio = map.width / W, exporting = false) {
     hits.push({ x, y, r, item });
   }
   if (!exporting) {
-    const toolsWidth = siteEdition ? 290 : 220;
+    const toolsWidth = $('compare').parentElement.getBoundingClientRect().width + (mobile() ? 16 : 24);
     block(toolsWidth / 2, 32, toolsWidth, 65);
     const detail = $('detail');
     if (!detail.hidden) {
@@ -3419,13 +3841,22 @@ function paint(g = ctx, ratio = map.width / W, exporting = false) {
       block(detail.offsetLeft + w / 2, detail.offsetTop + h / 2, w + 6, h + 6);
     }
     block(W - 30, 38, 60, 76);
-    block(W - 40, H - 133, 68, 205);
+    block(W - 40, mobile() && !detail.hidden ? 148 : H - 133, 68, 205);
     if (state.pop) block(mobile() ? 148 : 185, H - 78, mobile() ? 295 : 375, 110);
     block(W / 2, H - 13, W, 26);
   }
-  const layout = siteLayer(g, block, exporting);
-  let pins = marks.filter(
-    (p) => p.x != null && !layout.hidden.has(p.id) && state.pins && state.types.includes(p.type),
+  // Outside the annotated overview, reserve real pin and cluster footprints
+  // before placing any approximate competitor callouts.
+  if (exporting && siteEdition && state.pins && lastExtent !== 'sites') {
+    const located = marks.filter(p=>p.x!=null && state.types.includes(p.type));
+    for (const {x,y} of packPins(located)) block(x,y-19,46,54);
+  }
+  const layout = siteLayer(g, block, exporting, free);
+  // Selecting a station should expose the stop beneath its area placeholder.
+  const selectedStation = !exporting && active?.lines ? active.name : '';
+  const pins = marks.filter(
+    (p) => p.x != null && !layout.hidden.has(p.id) && state.pins && state.types.includes(p.type)
+      && (!selectedStation || areaStation(p) !== selectedStation),
   );
   const piles = packPins(pins),
     pinNames = new Set(pins.map((m) => m.name));
@@ -3479,7 +3910,7 @@ function paint(g = ctx, ratio = map.width / W, exporting = false) {
       let x = sx(a.x),
         y = sy(a.y);
       const size = z < 0.012 ? 14 : z < 0.022 ? 16 : 19;
-      const sub = area && state.pop && z > 0.018;
+      const sub = area && state.pop && z > 0.018 && (!exporting || alpha > 0);
       const tw = size * 3 + 7,
         th = size + (sub ? 17 : 2);
       if ((r - l) * z > W * 0.35 && (b - t) * z > H * 0.2) {
@@ -3668,6 +4099,7 @@ function paint(g = ctx, ratio = map.width / W, exporting = false) {
     addHit(x, y - 22, 19, p);
     addHit(x, y, 8, p);
     let s = p.name.length > 14 ? p.name.slice(0, 13) + '…' : p.name;
+    if (exporting && areaStation(p)) s += ' · 车站参考，楼宇待定';
     if (free(x, y - 52, s.length * 13 + 8, 18) || p.id === active?.id) {
       addHit(x, y - 52, 10, p);
       hits.at(-1).width = s.length * 6.5;
@@ -3714,6 +4146,11 @@ function switchTab(which) {
   all('[data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === tab));
   if (tab === 'marks') renderWindow();
 }
+let recentIDs = new Set();
+function resetList() {
+  filter = 'all';
+  $('listQuery').value = '';
+}
 let visibleMarks = [],
   firstVisible = -1,
   lastVisible = 0,
@@ -3725,7 +4162,7 @@ function renderWindow() {
     scroller = $('marks');
   const virtual = list.length > 80;
   const offset = virtual
-    ? Math.max(0, scroller.scrollTop - ($('filters').offsetHeight + $('siteIntro').offsetHeight))
+    ? Math.max(0, scroller.scrollTop - ($('filters').offsetHeight + $('listTools').offsetHeight + $('siteIntro').offsetHeight))
     : 0;
   const start = virtual ? Math.min(list.length - 1, Math.max(0, Math.floor(offset / rowHeight) - 6)) : 0;
   const end = virtual
@@ -3749,6 +4186,8 @@ function renderWindow() {
       <button class="icon" aria-label="编辑" title="编辑" data-edit="${esc(m.id)}">${icon('pencil')}</button>${m.x == null ? `<button class="link" data-locate="${esc(m.id)}">定位</button>` : ''}</div>`,
           )
           .join('')
+    : $('listQuery').value.trim()
+    ? '<div class="empty"><strong>没有符合条件的标记</strong><button id="resetList">清除搜索和筛选</button></div>'
     : `<div class="empty">${icon('map-pin-plus')}<strong>${marks.length ? '这个分类还没有标记' : '还没有标记'}</strong><p class="note">在地图上选择楼宇，或从 Excel 批量导入。</p><button id="first">添加标记</button></div>`;
 }
 function records() {
@@ -3756,12 +4195,15 @@ function records() {
   const unplaced = marks.filter((m) => m.x == null).length;
   $('total').textContent = marks.length;
   if (!unplaced && filter === 'unplaced') filter = 'all';
+  const recent = marks.filter(m => recentIDs.has(m.id)).length;
+  if (!recent && filter === 'recent') filter = 'all';
   $('filters').innerHTML = [
     ['all', '全部'],
+    ...(recent ? [['recent', '本次导入 ' + recent]] : []),
     ...kinds.map(([v], i) => [String(i), v]),
     ...(unplaced ? [['unplaced', '待定位 ' + unplaced]] : []),
   ]
-    .map(([k, name]) => `<button data-filter="${k}" class="${filter === k ? 'on' : ''}">${name}</button>`)
+    .map(([k, name]) => `<button data-filter="${k}" aria-pressed="${filter === k}" class="${filter === k ? 'on' : ''}">${name}</button>`)
     .join('');
   all('[data-filter]').forEach(
     (b) =>
@@ -3770,9 +4212,18 @@ function records() {
         records();
       }),
   );
+  filterList();
+}
+function filterList() {
+  const query = $('listQuery').value.trim().toLowerCase();
   let list = marks.filter(
-    (m) => filter === 'all' || (filter === 'unplaced' ? m.x == null : String(m.type) === filter),
+    (m) => filter === 'all' || (filter === 'recent' ? recentIDs.has(m.id) : filter === 'unplaced' ? m.x == null : String(m.type) === filter),
   );
+  if (query) list = list.filter(m =>
+    [m.name, m.company, m.business, m.address, m.note, m.id].some(v=>v?.toLowerCase().includes(query))
+  );
+  $('listResult').hidden = !query;
+  $('listResult').textContent = '当前分类找到 ' + list.length + ' 条 · 仅筛选清单';
   visibleMarks = list;
   firstVisible = -1;
   $('marks').scrollTop = 0;
@@ -3867,6 +4318,28 @@ function menu(k, button) {
   $(button).setAttribute('aria-expanded', String(open));
 }
 const clean = (q) => q.toLowerCase().replace(/[\s·（）()\-]/g, '');
+function resultLabel(p) {
+  if (p.lines) return '地铁 ' + p.lines.join(' / ') + '号线';
+  if (!p.id) return p.category;
+  if (areaStation(p)) return '候选片区 · 楼宇待定';
+  if (unconfirmed(p)) return '竞品 · 楼宇待核实';
+  return kinds[p.type][0] + (p.x == null ? ' · 待定位' : '');
+}
+function searchRank(p, q) {
+  const n = clean(p.name);
+  const title = p.lines ? clean(stationLabel(p.name)) : n;
+  // Explicit station suffixes take precedence over identically named personal marks.
+  if (p.lines && title === q) return -3;
+  if (n === q) {
+    if (areaStation(p)) return -2;
+    return p.id || p.lines ? 0 : 1;
+  }
+  if (p.id && (n.includes(q) || clean(p.company || '').includes(q))) return 2;
+  if (n.startsWith(q)) return 3;
+  if (title.includes(q)) return 4;
+  if (p.id && clean(p.address || '').includes(q) && !(movedFromSeed(p) && p.address === sourceOf(p).address)) return 5;
+  return 10;
+}
 function search() {
   if (!$('output').hidden || !$('places').hidden) closeMenus();
   const q = clean($('search').value);
@@ -3885,23 +4358,7 @@ function search() {
       ...areas,
       ...places,
     ]
-      .map((p) => {
-        const n = clean(p.name),
-          a = p.lines ? n + '站' : n;
-        const rank =
-          n === q || a === q
-            ? 0
-            : p.id && (n.includes(q) || clean(p.company || '').includes(q))
-              ? 1
-              : n.startsWith(q)
-                ? 2
-                : a.includes(q)
-                  ? 3
-                  : p.id && clean(p.address || '').includes(q)
-                    ? 4
-                    : 10;
-        return { p, rank };
-      })
+      .map((p) => ({ p, rank: searchRank(p, q) }))
       .filter(({ rank }) => rank < 10)
       .sort(
         (a, b) => a.rank - b.rank || Number(!a.p.id) - Number(!b.p.id) || a.p.name.length - b.p.name.length,
@@ -3927,7 +4384,7 @@ function search() {
     (suggestions
       .map(
         (p, i) =>
-          `<button data-suggest="${i}" class="${i ? '' : 'active'}">${p.id ? kindIcon(p.type) : icon(p.lines ? 'train-front' : p.category === '区县' ? 'map' : 'map-pin')}<b>${esc(p.name)}</b><small>${p.id ? kinds[p.type][0] : p.lines ? p.lines.join(' / ') + '号线' : p.category}</small></button>`,
+          `<button data-suggest="${i}" class="${i ? '' : 'active'}">${p.id ? kindIcon(p.type) : icon(p.lines ? 'train-front' : p.category === '区县' ? 'map' : 'map-pin')}<b>${esc(p.lines ? stationLabel(p.name) : p.name)}</b><small>${esc(resultLabel(p))}</small></button>`,
       )
       .join('') ||
       '<p>离线库中未找到，可在地图上手动选点。</p><button id="pickName">＋ 使用此名称打标</button>');
@@ -4021,50 +4478,81 @@ function focusOn(p, go = false) {
   }
   active = p;
   const area = p.category === '区县';
-  const closest = !p.lines && !area ? nearestStation(p) : null;
+  const reference = areaStation(p);
+  const source = sourceOf(p);
+  const moved = movedFromSeed(p);
+  const closest = !p.lines && !area && !reference ? nearestStation(p) : null;
   const nearby = !closest
     ? ''
-    : `距 <b>${esc(closest.station.name)}站</b>直线约 ${meters(closest.distance)}<br>途经线路　<b>${closest.station.lines.map((n) => n + '号线').join('、')}</b>`;
+    : `距 <b>${esc(stationLabel(closest.station.name))}</b>直线约 ${meters(closest.distance)}<br>途经线路　<b>${closest.station.lines.map((n) => n + '号线').join('、')}</b>`;
   const [lng, lat] = world(p);
-  const kind = p.id ? kinds[p.type][0] : p.category;
-  const loc = p.lines
-    ? p.lines
+  const kind = reference ? '候选片区' : p.id ? kinds[p.type][0] : p.category;
+  const origin = moved ? '本机选点 · 待核实' : source ? (legacySeed ? '截图资料' : '预置资料') : '';
+  const locationMeta = [kind, origin, !area && (a?.name || city.city + '市界外')];
+  if (reference && !p.count) locationMeta.push('计划人数待定');
+  const lines = reference ? stops.find((s) => s.name === reference)?.lines : p.lines;
+  const loc = lines
+    ? lines
         .map(
           (n) =>
             `<span class="lineKey" style="gap:5px"><b class="swatch" style="--c:${metro.find((m) => m.num === n).color}"></b>${n}号线</span>`,
         )
         .join('')
     : '';
+  // Keep original notes intact in storage. A user can append a note when moving a seed.
+  const hasOriginalNote = (reference || moved) && source.note && p.note?.startsWith(source.note);
   const fields = [
     p.company === p.name ? '' : p.company,
-    p.count ? String(p.count) + ' 人' : '',
+    markSize(p),
     p.business,
-    p.address,
-    p.note,
+    (reference || moved) && p.address === source.address ? '' : p.address,
+    hasOriginalNote ? p.note.slice(source.note.length).trim() : p.note,
   ]
     .filter(Boolean)
     .map(esc);
+  const place = reference ? esc(stationLabel(reference)) : '';
+  const locationInfo = reference
+    ? `<div class="areaNotice"><strong>楼宇待定，暂无法计算到站距离</strong>
+        <div class="row">以${place}为参考${loc ? `<span class="row">途经线路　${loc}</span>` : ''}</div></div>`
+    : loc ? `<div class="row info">${loc}</div>` : '';
+  const stats = a
+    ? `<div class="stats"><div><small>${a.name}常住人口</small><b>${(a.n / 1e4).toFixed(2)} 万</b></div><div><small>人 / 平方公里</small><b>${fmt(a.d)}</b></div></div>`
+    : '';
+  const compact = mobile() && !area;
+  const coords = `<p class="note">${place ? place + '参考点 · ' : ''}WGS84　${lng}, ${lat}</p>`;
+  const original = reference || (moved && hasOriginalNote)
+    ? `<p class="info">${moved ? '原位置备注（仅供参考）<br>' : ''}${esc(source.note)}</p>`
+    : '';
+  const summary = [compact && a && '区县数据', original && (moved ? '原位置备注' : '片区说明'), reference ? '参考坐标' : '坐标'].filter(Boolean);
+  const extra = compact || original
+    ? `<details class="areaSource"><summary>${summary.join(' · ')}</summary>${compact ? stats : ''}${original}${coords}</details>`
+    : coords;
   $('detail').innerHTML =
-    `<div class="title"><h3>${esc(p.name || '所选位置')}</h3><button id="hideDetail" class="icon" aria-label="关闭详情">${icon('x')}</button></div>
- <p class="note">${esc([kind, sourceOf(p) ? (legacySeed ? '截图资料' : '预置资料') : '', !area && (a?.name || city.city + '市界外')].filter(Boolean).join(' · '))}</p>
- ${loc ? '<div class="row info">' + loc + '</div>' : ''}
+    `<div class="title"><h3>${esc(p.lines ? stationLabel(p.name) : p.name || '所选位置')}</h3><button id="hideDetail" class="icon" aria-label="关闭详情">${icon('x')}</button></div>
+ <p class="note">${esc(locationMeta.filter(Boolean).join(' · '))}</p>
+ ${locationInfo}
  ${fields.length ? '<div class="info">' + fields.join(' · ') + '</div>' : ''}
- ${a ? `<div class="stats"><div><small>${a.name}常住人口</small><b>${(a.n / 1e4).toFixed(2)} 万</b></div><div><small>人 / 平方公里</small><b>${fmt(a.d)}</b></div></div>` : ''}
+ ${compact ? '' : stats}
  ${
    area
      ? `<p class="info">图面面积约 ${fmt(a.km)} 平方公里<br>已标记 ${marks.filter((m) => m.x != null && district(m) === a).length} 处</p>`
-     : `<p class="info"><span id="localDensity">${densityText(p)}</span>${nearby}</p><p class="note">WGS84　${lng}, ${lat}</p>`
+     : `<p class="info"><span id="localDensity">${densityText(p)}</span>${nearby}</p>`
  }
  <p class="note">${city.year} 年七普 · ${area ? '行政区县口径' : '周边人口为网格估算'}</p>
+ ${area ? '' : extra}
  <div class="row bottomBtns">
  ${
    p.id
-     ? `<button id="modify" class="primary">${icon('pencil', 'small')}编辑</button><button id="shift">移动</button><button id="remove" class="danger">删除</button>`
+     ? `<button id="compareHere" class="primary" aria-haspopup="dialog">对比</button><button id="modify">编辑</button><button id="shift">移动</button><button id="remove" class="danger">删除</button>`
      : `<button id="here" class="primary">${icon('plus', 'small')}${area ? '在区内选点' : '在此打标'}</button><button id="closer">${area ? '查看全区' : '放大查看'}</button>`
  }</div>`;
   $('detail').hidden = false;
+  $('detail').scrollTop = 0;
+  const details = $('detail').querySelector('details');
+  if (details) details.ontoggle = drawSoon;
   act('hideDetail', closeDetail);
   if (p.id) {
+    act('compareHere', () => openComparison(p));
     act('modify', () => edit(p));
     act('shift', () => pick(p));
     act('remove', () => removeMark(p));
@@ -4103,7 +4591,9 @@ function densityText(p) {
   if (!grid.data) return progressive?.gridFailed() ? '周边人口暂未加载。<br>' : '正在加载周边人口…<br>';
   const near = around(p);
   const value = cell(p);
+  const reference = areaStation(p);
   return (
+    (near && reference ? '以' + esc(stationLabel(reference)) + '为中心<br>' : '') +
     (near
       ? '半径 1 公里内常住人口约 <b>' +
         fmt(near.n) +
@@ -4138,6 +4628,7 @@ function cancelPick() {
   map.style.cursor = '';
 }
 function events() {
+  act('compare', () => openComparison());
   const queueRows = () => {
     if (!scrollFrame)
       scrollFrame = requestAnimationFrame(() => {
@@ -4147,9 +4638,24 @@ function events() {
   };
   $('marks').addEventListener('scroll', queueRows, { passive: true });
   new ResizeObserver(queueRows).observe($('marks'));
+  $('listQuery').oninput = filterList;
+  $('listQuery').onkeydown = e => {
+    if (e.key === 'Escape' && !e.isComposing) {
+      e.stopPropagation();
+      e.preventDefault();
+      $('listQuery').value = '';
+      filterList();
+    }
+  };
   $('records').onclick = (e) => {
     const b = e.target.closest('button');
     if (!b) return;
+    if (b.id === 'resetList') {
+      resetList();
+      records();
+      $('listQuery').focus();
+      return;
+    }
     if (b.id === 'first') return pick();
     const { edit: id, go, locate } = b.dataset;
     const m = marks.find((v) => v.id === (id || go || locate));
@@ -4244,7 +4750,8 @@ function events() {
       ? obj.name +
         (obj.count ? ' · ' + markSize(obj) : '') +
         (unconfirmed(obj) ? ' · 位置待核实' : '') +
-        (obj.lines ? '站 · ' + obj.lines.join('/') + '号线' : '')
+        (areaStation(obj) ? ' · 候选片区 · 楼宇待定' : '') +
+        (obj.lines ? ' · 地铁 ' + obj.lines.join('/') + '号线' : '')
       : a.name +
         '　' +
         (state.mode === 'grid' && gridImage
@@ -4393,13 +4900,16 @@ function events() {
     if (!e.target.closest('.anchor')) closeMenus();
   });
   document.addEventListener('keydown', (e) => {
-    if ($('modal').open) return;
+    if ($('modal').open || $('comparison').open) return;
     if (e.key === 'Escape') {
       if (![$('results'), $('places'), $('output')].every((v) => v.hidden)) {
         closeMenus();
         $('search').blur();
       } else if (picking) cancelPick();
-      else if (active) closeDetail();
+      else if (active) {
+        closeDetail();
+        (siteEdition ? $('sites') : $('urban')).focus({ preventScroll: true });
+      }
       else if (document.body.classList.contains('focus')) $('full').click();
       else drawer(false);
     }
@@ -4414,8 +4924,1159 @@ function events() {
   new ResizeObserver(resize).observe($('view'));
 }
 
+// Selection belongs to this tab. Re-resolve IDs on every open after edits/imports.
+let comparisonIds = [];
+const cmpLetters = ['A', 'B'];
+function comparisonKind(p) {
+  return areaStation(p) ? '候选片区' : kinds[p.type][0];
+}
+function comparisonInfo(p, failed) {
+  const located = p.x != null && p.y != null;
+  const area = areaStation(p);
+  const local = movedFromSeed(p);
+  const here = located && district(p);
+  const ref = isReference(p) && cityProfile.siteReferences?.[p.id];
+  const position = !located ? (unconfirmed(p) ? cityProfile.peerArea + ' · 分组示意' : '待定位')
+    : (here?.name || '市界外') + ' · ' + (area ? '以' + stationLabel(area) + '为中心'
+    : local ? '本机选点 · 待核实' : ref || '本机标记点');
+  const closest = located && !area ? nearestStation(p) : null;
+  const station = area ? stops.find(s => s.name === area) : closest?.station;
+  const rail = station ? station.lines.map(n => n + '号线').join('、') + ' · ' + stationLabel(station.name)
+    : located ? '暂无线路资料' : '待定位';
+  const distance = area ? '楼宇待定，距离未知'
+    : !located ? '楼宇待核实' : closest ? '直线约 ' + meters(closest.distance) : '距离未知';
+  const pop = here && around(p);
+  const complete = pop && !pop.partial;
+  const population = !located ? '待定位' : !here ? '市界外，无数据'
+    : !grid.data ? (failed ? '网格加载失败' : '加载中…')
+    : complete ? '约 ' + fmt(pop.n) + ' 人' : pop ? '网格覆盖不全' : '无网格数据';
+  const count = markSize(p);
+  return {
+    p, position, rail, distance, population, residents: complete ? pop.n : null,
+    kind: comparisonKind(p),
+    workers: p.type === 2 ? (count ? '计划 ' + count : '计划人数待定') : count || '人数未注明',
+    business: p.business || (p.type === 2 ? '待定' : '未注明'),
+    pending: !!here && !grid.data,
+  };
+}
+function comparisonSummary(pair) {
+  const [a, b] = pair.map(c => c.residents);
+  if (a == null || b == null) return '两地数据不全，暂不比较人口差额';
+  if (a === b) return '两地周边常住人口估算值相同';
+  return (a > b ? 'A 周边比 B' : 'B 周边比 A') + ' 约多 ' + fmt(Math.abs(b - a)) + ' 位常住居民';
+}
+function openComparison(current, fromExport = false) {
+  const dialog = $('comparison'), body = $('cmpContent');
+  const opener = fromExport ? $('export') : current ? $('compareHere') : $('compare');
+  const records = new Map(marks.map(p => [p.id, p]));
+  const choices = [current?.id, ...comparisonIds, ...(cityProfile.comparisonDefaults || []), ...records.keys()];
+  comparisonIds = [...new Set(choices)].filter(id => records.has(id)).slice(0, 2);
+  const method = city.year + ' 年七普校准网格估算，半径 1 公里。常住人口不代表客流，直线距离不等于步行距离。';
+  let editing = -1, includeMap = false;
+  function showPair(focus, retry = false) {
+    editing = -1;
+    $('cmpTitle').textContent = '选址对比';
+    $('cmpSwap').hidden = comparisonIds.length < 2;
+    if (comparisonIds.length < 2) {
+      body.innerHTML = '<p>请先在地图添加或导入至少两条标记，再进行对比。</p>';
+      return;
+    }
+    const failed = progressive?.gridFailed() && !retry;
+    const pair = comparisonIds.map(id => comparisonInfo(records.get(id), failed));
+    const notes = pair.map(({p}, i) => {
+      const original = sourceOf(p);
+      const note = cityProfile.countNotes?.[p.id];
+      return note && original && same(p, original, ['type', 'name', 'company', 'business', 'count'])
+        ? cmpLetters[i] + ' 的标记人数' + note : '';
+    });
+    const source = [method, ...notes].filter(Boolean).join(' ');
+    const pending = pair.some(c => c.pending);
+    const rows = [
+      ['位置依据', 'position'], ['地铁', 'rail'], ['到站距离', 'distance'],
+      ['常住人口', 'population'], ['标记人数', 'workers'], ['业务线', 'business'],
+    ];
+    // Distinguish user-created namesakes, including in the exported summary.
+    if (pair[0].p.name === pair[1].p.name && pair[0].kind === pair[1].kind) {
+      for (const c of pair) {
+        c.identity = [c.p.company, !areaStation(c.p) && !movedFromSeed(c.p) && c.p.address,
+          '清单第 ' + (marks.indexOf(c.p) + 1) + ' 条'].filter(Boolean).join(' · ');
+      }
+      rows.unshift(['标记识别', 'identity']);
+    }
+    const summary = comparisonSummary(pair);
+    body.innerHTML = `<table id="cmpTable" aria-label="两地选址资料">
+      <thead><tr><th>对比项</th>${pair.map(({p, kind}, i) => `<th scope="col">
+        <button id="cmp${cmpLetters[i]}" aria-label="更换${cmpLetters[i]}，${esc(p.name)}，${esc(kind)}">
+        <span><small><b>${cmpLetters[i]}</b> ${esc(kind)}</small>${esc(p.name)}</span>${icon('chevron-down','small')}</button>
+      </th>`).join('')}</tr></thead>
+      <tbody>${rows.map(([label,key]) => `<tr class="cmp-${key}">
+        <th scope="row">${label}${key === 'population' ? '<small>半径 1 公里</small>' : ''}</th>
+        ${pair.map(c => `<td>${esc(c[key])}</td>`).join('')}</tr>`).join('')}
+      </tbody></table>
+      <div id="cmpStatus" role="status">${pending ? (failed
+        ? '人口网格加载失败 <button id="cmpRetry">重试</button>' : '正在加载人口网格…') : summary}</div>
+      <p class="cmpNote">${esc(source)}</p>
+      <div class="cmpFoot">
+        <div class="cmpChoices"><span id="cmpHint" role="status">点地名换点，两地分别取景</span>
+          <label><input type="checkbox" id="cmpInclude" ${includeMap?'checked':''}>附当前地图</label></div>
+        <button id="cmpSave" ${pending ? 'disabled' : ''}>${icon('download','small')}对比摘要 TXT</button>
+        <button id="cmpReport" class="primary" ${pending ? 'disabled' : ''}>${icon('image','small')}汇报图 PNG</button>
+      </div>`;
+    pair.forEach((_,i) => act('cmp' + cmpLetters[i], () => picker(i)));
+    $('cmpInclude').onchange = e => {
+      includeMap = e.target.checked;
+      $('cmpHint').textContent = includeMap ? '图片将包含当前可见标记' : '仅导出所选两地';
+    };
+    act('cmpReport', () => {
+      const attach = includeMap;
+      saveReport($('cmpReport'), $('cmpHint'), attach ? '选址汇报与地图' : '两地选址汇报',
+        () => pairReport(pair, rows, summary, source, attach), attach);
+    });
+    act('cmpSave', () => {
+      const text = [city.city + ' · 选址对比', ...pair.map((c,i) => [
+        cmpLetters[i] + ' · ' + c.p.name + '（' + c.kind + '）',
+        ...rows.map(([label,key]) => (key === 'population' ? '半径 1 公里' : '') + label + '　' + c[key]),
+      ].join('\n')), summary, source].join('\n\n');
+      download(new Blob(['\uFEFF', text], {type:'text/plain;charset=utf-8'}), city.city + '选址对比.txt');
+      $('cmpHint').textContent = '已发起下载，请查看浏览器下载列表';
+    });
+    if (pending && failed) act('cmpRetry', () => showPair('cmpA', true));
+    else if (pending && progressive) {
+      // Ignore a late grid when the picker, another pair or a reopened dialog has replaced this table.
+      const table = $('cmpTable');
+      progressive.loadPopulation(retry).then(() => {
+        if (dialog.open && table.isConnected) showPair(document.activeElement.id);
+      });
+    }
+    if (focus && dialog.contains($(focus))) $(focus).focus({preventScroll: true});
+  }
+  function picker(index) {
+    editing = index;
+    $('cmpSwap').hidden = true;
+    $('cmpTitle').textContent = '更换地点 ' + cmpLetters[index];
+    body.innerHTML = `<div class="cmpPick">
+      <input id="cmpSearch" type="search" autocomplete="off" aria-label="搜索我的标记" placeholder="搜索标记、公司、地址或业务线">
+      <div id="cmpOptions"></div><button id="cmpBack">返回对比</button></div>`;
+    const list = $('cmpOptions');
+    const search = $('cmpSearch');
+    let page = 0;
+    const limit = 30;
+    function render() {
+      const q = search.value.trim().toLowerCase();
+      const found = [];
+      marks.forEach((p, i) => {
+        if (p.id !== comparisonIds[1-index] && (!q ||
+          [p.name, comparisonKind(p), p.company, p.address, p.business].join(' ').toLowerCase().includes(q)))
+          found.push(i);
+      });
+      list.innerHTML = found.slice(page*limit, (page+1)*limit).map(i => {
+        const p = marks[i];
+        const hint = [comparisonKind(p), p.company !== p.name && p.company,
+          p.x == null ? '待定位' : areaStation(p) ? stationLabel(areaStation(p)) + '参考' :
+          movedFromSeed(p) ? '本机选点' : p.address || district(p)?.name,
+          markSize(p), p.business, '第 ' + (i+1) + ' 条'].filter(Boolean).join(' · ');
+        return `<button data-choice="${esc(p.id)}" aria-pressed="${p.id === comparisonIds[index]}">
+          ${kindIcon(p.type)}<span>${esc(p.name)}<small>${esc(hint)}</small></span></button>`;
+      }).join('') || '<p>未找到其他标记，请换个关键词。</p>';
+      if (found.length > limit) list.innerHTML += `<div class="row">
+        <button data-page="-1" ${page ? '' : 'disabled'}>上一页</button>${page+1} / ${Math.ceil(found.length/limit)}
+        <button data-page="1" ${(page+1)*limit >= found.length ? 'disabled' : ''}>下一页</button></div>`;
+      list.scrollTop = 0;
+    }
+    search.oninput = () => { page = 0; render(); };
+    search.onkeydown = e => {
+      if (e.isComposing) return;
+      const first = list.querySelector('[data-choice]');
+      // Consume the keystroke before moving focus to the newly rendered column button.
+      if (e.key === 'Enter') { e.preventDefault(); first?.click(); }
+      if (e.key === 'Escape') { e.preventDefault(); showPair('cmp' + cmpLetters[index]); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); first?.focus(); }
+    };
+    list.onclick = e => {
+      const button = e.target.closest('button');
+      if (!button) return;
+      if (button.dataset.page) {
+        page += Number(button.dataset.page);
+        render();
+        list.querySelector('button').focus();
+        return;
+      }
+      comparisonIds[index] = button.dataset.choice;
+      showPair('cmp' + cmpLetters[index]);
+    };
+    act('cmpBack', () => showPair('cmp' + cmpLetters[index]));
+    render();
+    search.focus();
+  }
+  // Native close events run on a later frame. Clean up synchronously so a
+  // new search or a reopened comparison cannot lose focus or content.
+  function closeComparison() {
+    dialog.close();
+    body.replaceChildren();
+    opener.focus({preventScroll: true});
+  }
+  act('cmpClose', closeComparison);
+  act('cmpSwap', () => { comparisonIds.reverse(); showPair('cmpSwap'); });
+  dialog.oncancel = e => {
+    e.preventDefault();
+    if (editing !== -1) showPair('cmp' + cmpLetters[editing]);
+    else closeComparison();
+  };
+  showPair();
+  dialog.showModal();
+}
+
+// Only use downloaded city data and the selected local records. A comparison
+// is a separate, fixed-scale publication; the map export follows the live view.
+async function saveReport(button, hint, name, render, withView = true) {
+  if (button.disabled) return;
+  const message = text => {
+    if (!hint) notify(text);
+    else if (hint.isConnected) hint.textContent = text;
+  };
+  button.disabled = true;
+  button.setAttribute('aria-busy','true');
+  try {
+    if (withView && progressive) {
+      if (hint) message('正在准备地图…');
+      if (!(await progressive.ready())) {
+        if (hint) message('地图加载失败，请返回地图重试');
+        return;
+      }
+      if (!button.isConnected) return;
+    }
+    const page = render();
+    const blob = await new Promise(resolve => page.toBlob(resolve, 'image/png'));
+    if (!blob?.size) throw Error('PNG');
+    download(blob, city.city + name + '.png');
+    message('已发起下载，请查看浏览器下载列表');
+  } catch (error) {
+    message(error.message === 'Page too tall'
+      ? '标记文字过长，请精简后重试或导出对比摘要 TXT'
+      : '图片导出失败，请重试或缩小窗口');
+  } finally {
+    button.disabled = false;
+    button.removeAttribute('aria-busy');
+  }
+}
+
+// Measure text before allocating the bitmap. Never squeeze a long label to fit.
+function reportSheet(width) {
+  const canvas = document.createElement('canvas'), g = canvas.getContext('2d');
+  const operations = [];
+  const font = (size, weight) => weight + ' ' + size + 'px ' + F;
+  function measure(value, size, weight = 500) {
+    g.font = font(size,weight);
+    return g.measureText(value).width;
+  }
+  function wrap(value, space, size, weight = 500) {
+    const lines = [];
+    let line = '';
+    for (const ch of String(value)) {
+      if (ch === '\n' || (line && measure(line+ch,size,weight) > space)) {
+        lines.push(line.trimEnd());
+        line = '';
+      }
+      if (ch !== '\n' && (line || ch.trim())) line += ch;
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+  function text(value,x,y,size,color = '#18343a',weight = 500,align = 'left') {
+    operations.push(() => {
+      g.font = font(size,weight);
+      g.textBaseline = 'middle';
+      g.textAlign = align;
+      g.fillStyle = color;
+      g.fillText(value,x,y);
+    });
+  }
+  function box(x,y,w,h,color,r = 0) {
+    operations.push(() => {
+      g.fillStyle = color;
+      g.beginPath();
+      g.roundRect(x,y,w,h,r);
+      g.fill();
+    });
+  }
+  function finish(height, scale, longPage = false) {
+    // Bound memory and the long edge on phones, even with imported text.
+    const s = Math.min(scale, (longPage?7400:4096) / Math.max(width,height), Math.sqrt(12000000 / width / height));
+    if (s < 1 && height > 4096) throw Error('Page too tall');
+    canvas.width = Math.ceil(width*s);
+    canvas.height = Math.ceil(height*s);
+    g.scale(s,s);
+    g.fillStyle = '#fff';
+    g.fillRect(0,0,width+1,height+1);
+    for (const op of operations) op(g,s);
+    return canvas;
+  }
+  return {width, measure, wrap, text, box, draw: op=>operations.push(op), finish};
+}
+
+function credits(page,y,pad,size,mode) {
+  const parts = ['© OpenStreetMap 贡献者 · ODbL · ' + cityProfile.snapshot, 'DataV'];
+  if (mode) parts.push('City Population ' + city.year);
+  if (mode === 'grid') parts.push('GHS-POP R2023A © EU 2023 · CC BY 4.0');
+  let line = '';
+  for (const part of parts) {
+    const next = line ? line + '   /   ' + part : part;
+    if (page.measure(next,size) > page.width-pad*2) {
+      page.text(line,pad,y,size,'#52666a');
+      y += size+5;
+      line = part;
+    } else line = next;
+  }
+  page.text(line,pad,y,size,'#52666a');
+  return y+size;
+}
+
+// Equal bands correspond to the same cut points as the interactive map.
+function densityKey(page,y,pad,opacity,gridMode,size) {
+  const span = (page.width - pad*2) / colors.length;
+  page.draw(g => {
+    g.save();
+    g.globalAlpha = opacity;
+    colors.forEach((color,i)=>{
+      g.fillStyle = color;
+      g.fillRect(pad+i*span,y,span+0.2,size);
+    });
+    g.restore();
+  });
+  cuts.forEach((v,i)=>{
+    const label = (i === 0 && gridMode ? '>0' : fmt(v)) + (i === cuts.length-1 ? '+' : '');
+    page.text(label,pad+i*span,y+size*2,size,'#405359',550);
+  });
+  return y+size*3;
+}
+
+// Clip each segment against the map rectangle. A line may cross the view
+// without a station or either endpoint inside the frame.
+function routeInView(line) {
+  const left = cam.x-W/2/cam.z, top = cam.y-H/2/cam.z;
+  const right = left+W/cam.z, bottom = top+H/cam.z;
+  return line.paths.some(path => {
+    for (let i=2;i<path.length;i+=2) {
+      const x=path[i-2], y=path[i-1], dx=path[i]-x, dy=path[i+1]-y;
+      if ((!dx && (x<left || x>right)) || (!dy && (y<top || y>bottom))) continue;
+      const u=dx ? (left-x)/dx : 0, v=dx ? (right-x)/dx : 1;
+      const a=dy ? (top-y)/dy : 0, b=dy ? (bottom-y)/dy : 1;
+      if (Math.max(0,Math.min(u,v),Math.min(a,b)) <= Math.min(1,Math.max(u,v),Math.max(a,b))) return true;
+    }
+    return false;
+  });
+}
+
+function mapReport(targetWidth) {
+  const unit = clamp(W/970,1,1.6), w = W/unit, h = H/unit;
+  const page = reportSheet(w), {text,box} = page;
+  const small = w<680, pad = small ? 13 : 22;
+  const mode = state.pop && state.alpha>0 ? state.mode : null;
+  const shown = marks.filter(p=>{
+    if (!state.pins || !state.types.includes(p.type)) return false;
+    if (p.x == null && (!unconfirmed(p) || picking || cam.z>0.12)) return false;
+    const [x,y] = screen(p.x == null ? schematic(p) : p);
+    return x>=0 && x<=W && y>=0 && y<=H;
+  });
+  const offices = shown.filter(p=>p.type===0);
+  const peers = shown.filter(unconfirmed);
+  const clusters = packPins(shown.filter(p=>p.x!=null &&
+    !(lastExtent==='sites' && siteEdition && !picking && isReference(p)))).filter(p=>p.items.length>1);
+  const tracks=metro.filter(l=>enabled(l.num)&&routeInView(l));
+  const counts = offices.map(p=>personCount(p.count)).filter(Boolean);
+  const total = counts.reduce((sum,item)=>sum+item.n,0);
+  const number = counts.length && Number.isSafeInteger(total) ?
+    '  ·  ' + (counts.length<offices.length?'已知 ':'') + fmt(total) + (counts.some(c=>c.lower)?'+':'') + ' 人' : '';
+  const facts = offices.length ? '图内现有工区 ' + offices.length + ' 处' + number : '';
+  const title = city.city + ' · 选址地图';
+  const top = small && facts ? 68 : small ? 45 : 62;
+  box(0,0,w,top,'#123b3d');
+  text(title,pad,small?23:32,small?18:23,'#fff',700);
+  const scope= !shown.length && !tracks.length && !mode ? '仅底图' :
+    ({sites:offices.length?'工区分布':'当前视野',urban:'主城区',entire:'全市'})[lastExtent] || '当前视野';
+  text(scope,
+    w-pad,small?23:32,small?13:16,'#c1eee1',600,'right');
+  if (facts) text(facts,small?pad:w/2,small?49:32,small?13:16,'#e5fff6',600,small?'left':'center');
+  page.draw((g,s)=>{
+    g.save();
+    g.beginPath();
+    g.rect(0,top,w,h);
+    g.clip();
+    const savedHits=hits, savedLabels=labels;
+    try { paint(g,s/unit,true,top*unit); }
+    finally { hits=savedHits; labels=savedLabels; g.restore(); }
+  });
+  let y=top+h+17;
+  const scale=[1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000,50000]
+    .filter(v=>v*cam.z/unit<72).pop() || 1;
+  const range=scale*cam.z/unit;
+  box(w-pad-range,y+4,range,2,'#193d43');
+  text(meters(scale).replace('.00 ', ' '),w-pad,y-5,11,'#23484c',550,'right');
+  text('↑ 北',w-pad-range-12,y,12,'#23484c',600,'right');
+  text(shown.length || tracks.length || mode ? '图例' : '底图',pad,y,14,'#163d3c',700);
+  if (clusters.length) text('数字圆标为聚合数量',pad+40,y,11,'#52666a');
+  y+=24;
+  if (clusters.length===1) {
+    const items=clusters[0].items;
+    const types=[...new Set(items.map(p=>comparisonKind(p)))];
+    const groupLabel='圆标 '+items.length+' ＝ '+types.map(t=>items.filter(p=>comparisonKind(p)===t).length+' 处'+t).join(' ＋ ');
+    for (const line of page.wrap(groupLabel,w-2*pad,12)) {
+      text(line,pad,y,12,'#354560');
+      y+=21;
+    }
+  }
+  const legend=[];
+  if (offices.length) legend.push(['●','现有工区','#047865']);
+  if (shown.some(areaStation)) legend.push(['★','候选片区 · 车站参考，楼宇待定','#ab6000']);
+  if (shown.some(p=>p.type===2&&!areaStation(p))) legend.push(['★','候选工区','#ab6000']);
+  const coarse = cam.z < 0.012 && lastExtent !== 'sites';
+  if (peers.length && !coarse && lastExtent==='sites') legend.push(['□','竞品 · 区域示意，楼宇待核实','#354560']);
+  if (shown.some(p=>p.type===1 && p.x!=null)) legend.push(['■','竞品标记','#354560']);
+  if (shown.some(p=>p.type===3)) legend.push(['●','其他资源','#4974ce']);
+  let x=pad;
+  const size=small?12:13;
+  for (const [symbol,label,color] of legend) {
+    const len = 21 + page.measure(label,size,600);
+    if (x+len>w-pad && x>pad) { x=pad; y+=22; }
+    text(symbol,x,y,15,color,700);
+    text(label,x+19,y,size,color,600);
+    x+=len+17;
+  }
+  if (legend.length) y+=25;
+  if (peers.length && lastExtent!=='sites') {
+    const note=coarse?' 家竞品仅有区域示意，未在此比例尺落点':' 家竞品仅作区域示意，楼宇待核实';
+    text(peers.length+note,pad,y,size,'#354560',600);
+    y+=24;
+  }
+  if (tracks.length) {
+    text('地铁',pad,y,size,'#23484c',600);
+    x=pad+40;
+    if (!state.lineNumbers) text('图上线路号已关闭',x,y,size,'#52666a');
+    else for (const l of tracks) {
+      const len=l.num>=10?75:66;
+      if (x+len>w-pad) { x=pad+40; y+=22; }
+      box(x,y-2,15,4,l.color,2);
+      text(l.num+'号线',x+20,y,size,'#294448',600);
+      x+=len;
+    }
+    y+=25;
+  }
+  if (mode) {
+    const gridMode=mode==='grid';
+    const basis=city.year+' 年七普'+(gridMode?'校准 · 网格估算':' · 区县均值');
+    const label='常住人口密度（人/平方公里）';
+    const extra=gridMode?'约 '+Math.round(grid.sx)+' × '+Math.round(grid.sy)+' 米/格 · 零值处可见底图':'';
+    text(label,pad,y,size,'#23484c',650);
+    const next=pad+page.measure(label,size,650)+12;
+    if(next+page.measure(basis,size,600)>w-pad) {
+      y+=20;
+      text(basis,pad,y,size,'#405359',600);
+    } else text(basis,next,y,size,'#405359',600);
+    if(extra) {
+      if(small)y+=20;
+      text(extra,small?pad:w-pad,y,size,'#405359',500,small?'left':'right');
+    }
+    y=densityKey(page,y+13,pad,state.alpha/100,gridMode,small?10.5:12)+10;
+  }
+  box(pad,y-7,w-2*pad,1,'#d9e3e3');
+  y=credits(page,y+7,pad,small?10:11,mode);
+  return page.finish(y+7,targetWidth ? targetWidth/w : unit*clamp(3400/W,1,3));
+}
+
+// Identical one-kilometre circles on the same local metre grid. Do not use
+// the graphic anchors for unlocated companies or borrow a neighbour's station.
+function reportInset(page,c,x,y,width,height,tone) {
+  const {p}=c;
+  if (p.x == null || !district(p) || !gridImage) {
+    page.draw(g=>{
+      g.save();
+      g.setLineDash([6,5]);
+      g.strokeStyle='#8da1a3';
+      g.lineWidth=2;
+      g.beginPath();
+      g.roundRect(x+1,y+1,width-2,height-2,9);
+      g.stroke();
+      g.restore();
+    });
+    page.text(p.x==null?'位置待核实':'市界外，无网格数据',x+width/2,y+height/2-13,19,'#455d68',650,'center');
+    page.text('暂不估算人口',x+width/2,y+height/2+15,17,'#5b727b',500,'center');
+    return;
+  }
+  const ref=areaStation(p);
+  const station=ref ? stops.find(s=>s.name===ref) : nearestStation(p)?.station;
+  const lines=metro.filter(l=>station?.lines.includes(l.num));
+  page.draw(g=>{
+    const radius=height/2-14, z=radius/1000, cx=x+width/2, cy=y+height/2;
+    const sx=u=>cx+(u-p.x)*z, sy=v=>cy+(v-p.y)*z;
+    g.save();
+    g.beginPath();
+    g.roundRect(x,y,width,height,9);
+    g.clip();
+    g.fillStyle='#e5ebe9';
+    g.fillRect(x,y,width,height);
+    g.imageSmoothingEnabled=false;
+    g.globalAlpha=0.75;
+    g.drawImage(gridImage,sx(grid.x),sy(grid.y),grid.width*grid.sx*z,grid.height*grid.sy*z);
+    g.globalAlpha=1;
+    g.lineJoin='round';
+    for (const line of lines) {
+      g.beginPath();
+      for (const path of line.paths) {
+        g.moveTo(sx(path[0]),sy(path[1]));
+        for (let i=2;i<path.length;i+=2) g.lineTo(sx(path[i]),sy(path[i+1]));
+      }
+      g.lineWidth=5;
+      g.strokeStyle='white';
+      g.stroke();
+      g.lineWidth=3;
+      g.strokeStyle=line.color;
+      g.stroke();
+      for(const [,u,v] of line.stops) {
+        g.beginPath();
+        g.arc(sx(u),sy(v),4,0,Math.PI*2);
+        g.fillStyle='white';
+        g.fill();
+        g.lineWidth=2;
+        g.stroke();
+      }
+    }
+    g.beginPath();
+    g.arc(cx,cy,radius,0,Math.PI*2);
+    g.strokeStyle='#ffffffdb';
+    g.lineWidth=4;
+    g.stroke();
+    g.setLineDash([6,4]);
+    g.strokeStyle=tone;
+    g.lineWidth=2;
+    g.stroke();
+    g.setLineDash([]);
+    g.beginPath();
+    g.arc(cx,cy,9,0,Math.PI*2);
+    g.fillStyle=tone;
+    g.fill();
+    g.lineWidth=3;
+    g.strokeStyle='#fff';
+    g.stroke();
+    g.restore();
+  });
+  page.box(x+width-46,y+8,38,23,'#fffffff2',5);
+  page.text('↑ 北',x+width-27,y+20,13,'#304952',600,'center');
+}
+
+function pairReport(pair,rows,summary,source,attach) {
+  const w=616, pad=24, gap=18, col=(w-pad*2-gap)/2;
+  const page=reportSheet(w), {text,box,wrap}=page;
+  const left=i=>pad+i*(col+gap);
+  const tones=pair.map(c=>['#036b5e','#354560','#9a5000','#394f91'][c.p.type]);
+  const ink='#173a3d', slate='#485f66';
+  const located=pair.some(c=>c.p.x!=null && district(c.p));
+  const unknown=pair.some(c=>c.p.x==null);
+  const area=pair.some(c=>areaStation(c.p));
+  const complete=pair.every(c=>c.residents!=null);
+  const more=complete && pair[0].residents!==pair[1].residents
+    ? (pair[0].residents>pair[1].residents ? 0 : 1) : null;
+  box(0,0,w,70,'#123b3d');
+  text(city.city+' · 两地选址汇报',pad,36,27,'#fff',700);
+  text('半径 1 公里',w-pad,36,18,'#c2ebe1',600,'right');
+  let y=94;
+  function columns(values,size,weight,colors,leading) {
+    const lines=values.map(v=>wrap(v,col-4,size,weight));
+    lines.forEach((list,i)=>list.forEach((s,j)=>text(s,left(i),y+leading*(j+0.5),size,colors[i],weight)));
+    y+=Math.max(...lines.map(l=>l.length))*leading;
+  }
+  pair.forEach((c,i)=>{
+    const x=left(i);
+    box(x,y,27,27,tones[i],6);
+    text(cmpLetters[i],x+13.5,y+14,18,'white',700,'center');
+    text(unconfirmed(c.p)?'竞品 · 待定位':c.kind,x+37,y+14,18,tones[i],650);
+  });
+  y+=33;
+  columns(pair.map(c=>c.p.name),24,700,[ink,ink],32);
+  y+=9;
+  pair.forEach((c,i)=>reportInset(page,c,left(i),y,col,174,tones[i]));
+  y+=186;
+  columns(pair.map(c=>c.position),18,550,[slate,slate],25);
+  y+=12;
+  box(pad-9,y,w-2*pad+18,93,'#edf6f4',9);
+  text('半径 1 公里常住人口估算',pad,y+24,18,ink,600);
+  y+=42;
+  columns(pair.map(c=>c.population),25,700,tones,38);
+  y+=30;
+  for (const [label,key] of rows) {
+    if (key==='position'||key==='population') continue;
+    box(pad,y,w-2*pad,1,'#dbe5e4');
+    text(label,pad,y+20,16,'#516b72',550);
+    y+=33;
+    columns(pair.map(c=>c[key]),20,600,[ink,ink],28);
+    y+=13;
+  }
+  const question=unknown ? '先核实位置，再实测从站口到楼门的步行时间。'
+    : area ? '候选楼宇待定，选定后需实测站口到楼门的步行时间。'
+    : '核实具体楼栋和出入口，再比较早高峰步行时间。';
+  const advice=wrap(summary,w-2*pad-30,20,650);
+  if (more!=null && pair[more].p.type===2) {
+    const name=pair[more].p.name;
+    const target=page.measure(name,20,650)>172 || pair[0].p.name===pair[1].p.name
+      ? cmpLetters[more]+' 所在片区' : name;
+    advice.push(...wrap('若按居住人口初筛，可优先实勘'+target+'。',w-2*pad-30,20,650));
+  }
+  const check=wrap('实勘重点　'+question,w-2*pad-30,18,500);
+  box(pad-7,y,w-2*pad+14,advice.length*29+check.length*26+34,'#edf5f3',10);
+  y+=15;
+  for(const line of advice){text(line,pad+8,y+14,20,'#095b52',650);y+=29;}
+  y+=6;
+  for(const line of check){text(line,pad+8,y+13,18,ink,500);y+=26;}
+  y+=36;
+  if (located) {
+    text('底色为常住人口密度（人/平方公里）',pad,y,16,ink,600);
+    text('浅灰网格为零值',w-pad,y,16,slate,500,'right');
+    y=densityKey(page,y+17,pad,0.75,true,15)+15;
+    for (const line of wrap('实心点为参考中心，虚线为 1 公里圈。白心点为相关地铁站。',w-pad*2,16)) {
+      text(line,pad,y,16,slate);
+      y+=23;
+    }
+  }
+  for (const line of wrap(source,w-pad*2,17)) {
+    text(line,pad,y,17,slate);
+    y+=25;
+  }
+  box(pad,y,w-2*pad,1,'#dbe5e4');
+  y=credits(page,y+20,pad,13,located?'grid':null);
+  if (attach) {
+    const mapImage=mapReport(1540);
+    const top=y+14, height=w*mapImage.height/mapImage.width;
+    page.draw(g=>g.drawImage(mapImage,0,top,w,height));
+    y=top+height;
+  }
+  return page.finish(y+10,2.5,attach);
+}
+
+// Resolve whole groups before offering to write any row. Keep the original
+// worksheet coordinates, even if the first used cell is not A1.
+const validMarkID = (id) => typeof id === 'string' && /^[a-zA-Z0-9._:-]{1,120}$/.test(id);
+async function parseRows(rows, range, sheet) {
+  const header = rows.findIndex((r) => r.some((s) => String(s).trim()));
+  if (header < 0) throw Error('文件中没有表头或数据。');
+  const heads = rows[header].map((v) => clean(String(v)).replace(/[*＊]/g, ''));
+  const indices = [...cols, '标记ID'].map((title, i) => {
+    const names = [clean(title), ...(synonyms[i] || ['记录id'])];
+    const index = heads.findIndex((t) => names.includes(t));
+    if (index >= 0 && heads.slice(index + 1).some((t) => names.includes(t)))
+      throw Error('「' + title + '」列重复，请合并同义列后重新选择。');
+    return index;
+  });
+  if (indices[0] < 0) throw Error('缺少「楼宇名称」列，请参考模板。');
+  const existing = toMap(marks),
+    bySignature = new Map(),
+    names = new Set();
+  for (const m of marks) {
+    const k = signature(m);
+    bySignature.set(k, bySignature.has(k) ? null : m);
+    names.add(clean(m.name));
+  }
+  const entries = [],
+    byID = new Map(),
+    sheetIDs = new Map(),
+    byPlace = new Map();
+  function group(map, key, row) {
+    if (!map.has(key)) map.set(key, []);
+    map.get(key).push(row);
+  }
+  // Remember both the supplied and resolved form. Blank cells in an ID
+  // update inherit old values, even if its unkeyed copy appears first.
+  function indexPlace(key, id) {
+    if (!sheetIDs.has(key)) sheetIDs.set(key, id);
+    else if (sheetIDs.get(key) !== id) sheetIDs.set(key, null);
+  }
+  function parse(r, i) {
+    const line = range.s.r + i + 1;
+    const cell = (k) => String(r[indices[k]] ?? '').trim();
+    const v = Object.fromEntries(fields.map((key, k) => [key, cell(k)]));
+    const id = cell(fields.length);
+    const formula = indices.some(
+      (c) => c >= 0 && sheet[XLSX.utils.encode_cell({ r: line - 1, c: range.s.c + c })]?.f,
+    );
+    if (!formula && !r.some((s) => String(s).trim())) return;
+    const row = { line, id, name: v.name, kind: 'error' };
+    entries.push(row);
+    const err = (message) => {
+      row.reason = message;
+    };
+    if (id && !validMarkID(id)) return err('标记 ID 格式不正确，请保留原表中的 ID');
+    if (id) group(byID, id, row);
+    if (formula) return err('含公式，请复制计算结果并粘贴为值');
+    const known = existing.get(id);
+    const inputKind = v.kind;
+    if (known && !v.kind) v.kind = kinds[known.type][0];
+    const supplied = new Set(fields.filter((k) => v[k]));
+    const optional = ['count', 'company', 'business', 'address', 'note'];
+    for (const key of optional) {
+      if (v[key] === '【清空】' && known?.[key] !== '【清空】') v[key] = '';
+      else if (known && !v[key]) v[key] = known[key] || '';
+    }
+    const type = [
+      ['', '工区', '现有', '自有工区', '我方工区', '本方工区'],
+      ['竞品', '竞品工区', '竞争对手'],
+      ['候选', '候选位置', '建议新拓位置', '新拓工区'],
+      ['其他', '资源'],
+    ].findIndex((a, j) => a.includes(v.kind) || kinds[j][0] === v.kind);
+    if (!v.name) return err('缺少楼宇名称');
+    if (type < 0) return err('未知类型「' + v.kind + '」');
+    if (
+      v.name.length > 120 ||
+      v.note.length > 1000 ||
+      v.company.length > 100 ||
+      v.address.length > 250 ||
+      v.business.length > 120
+    )
+      return err('文字过长，请精简后导入');
+    if (v.count && supplied.has('count')) {
+      if (!/^(?:\d+|\d{1,3}(?:[,，]\d{3})+)(?:\.\d+)?[万千]?\+?\s*人?$/.test(v.count))
+        return err('人数格式有误');
+      v.count = v.count.replace(/[,，人\s]/g, '');
+      if (!personCount(v.count) || v.count.length > 18) return err('人数格式有误');
+    }
+    const located = !!(v.lng || v.lat);
+    if (located && (!v.lng || !v.lat))
+      return err('经纬度缺少' + (v.lng ? '纬度' : '经度') + '，请成对填写或同时留空');
+    const pt = located ? project(+v.lng, +v.lat) : { x: null, y: null };
+    if (located && (!inRange(pt) || ![v.lng, v.lat].every((s) => /^[-+]?\d+(?:\.\d+)?$/.test(s))))
+      return err(
+        inRange(project(+v.lat, +v.lng))
+          ? '经纬度疑似填反，请交换经度和纬度后核对'
+          : '经纬度超出当前城市范围或格式有误，请核对经度在前、纬度在后',
+      );
+    delete v.lng;
+    delete v.lat;
+    delete v.kind;
+    const m = { ...v, ...pt, id: id || uid(), type };
+    if (known && !located) {
+      m.x = known.x;
+      m.y = known.y;
+    }
+    if (id) {
+      indexPlace(signature(m), id);
+      if (known && located)
+        indexPlace(signature({ ...m, company: cell(2), business: cell(4), type: inputKind ? type : 0 }), id);
+    }
+    const sig = signature(m),
+      target = id ? known : bySignature.get(sig);
+    if (target === null || (!id && !target && !located && names.has(clean(m.name))))
+      return err('同名标记无法唯一匹配，请使用导出清单的标记 ID 或补全位置');
+    if (target) {
+      m.id = target.id;
+
+      if (target.x != null && m.x != null && world(target).every((n, j) => n === world(m)[j])) {
+        m.x = target.x;
+        m.y = target.y;
+      }
+      for (const key of optional) if (!supplied.has(key)) m[key] = target[key] || '';
+    }
+    if (!id) {
+      row.missing = optional.filter((key) => !supplied.has(key));
+      group(byPlace, sig, row);
+    }
+    row.before = target;
+    row.after = m;
+    row.kind = !target ? 'add' : same(target, m) ? 'skip' : 'update';
+    if (row.kind === 'skip') {
+      row.unchanged = true;
+      row.reason = '与本机记录相同';
+    }
+  }
+  for (let i = header + 1; i < rows.length; i++) {
+    parse(rows[i], i);
+    if ((i - header) % 1000 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+  }
+  if (!entries.length) throw Error('表头下没有数据，请在第一个工作表填写。');
+  function settle(group, matchID) {
+    if (group.length < 2) return;
+    const first = group[0];
+    const other = group.find((row) => !row.after || !first.after || !same(first.after, row.after));
+    if (other) {
+      const detail =
+        first.after && other.after
+          ? '（' +
+            Object.keys(fieldLabels)
+              .filter((k) => !same(first.after, other.after, k === 'x' ? ['x', 'y'] : [k]))
+              .map((k) => fieldLabels[k])
+              .join('、') +
+            '）'
+          : '';
+      for (const row of group) {
+        row.kind = 'error';
+        const peer =
+          row !== first && (!row.after || !first.after || !same(row.after, first.after))
+            ? first
+            : other === first
+              ? group[1]
+              : other;
+        row.reason =
+          (row.reason ? row.reason + '。' : '') +
+          '与第 ' +
+          peer.line +
+          ' 行' +
+          (matchID ? '标记 ID ' : '地点') +
+          '冲突' +
+          detail +
+          '，请合并后重试';
+      }
+    } else
+      for (const row of group.slice(1)) {
+        row.kind = 'skip';
+        row.unchanged = false;
+        row.reason = '与表内第 ' + first.line + ' 行重复';
+      }
+  }
+  // Only resolve unkeyed rows once, against both stored positions and all
+  // incoming ID updates. Distinct explicit IDs may legitimately share a site.
+  for (const [sig, copies] of byPlace) {
+    const stored = bySignature.get(sig)?.id;
+    const incoming = sheetIDs.get(sig);
+    if (incoming === null || (stored && incoming && stored !== incoming)) {
+      for (const row of copies) {
+        row.kind = 'error';
+        row.reason = '同一地点匹配多个 ID，请指定标记 ID';
+      }
+      continue;
+    }
+    const id = incoming || stored;
+    if (!id) {
+      settle(copies, false);
+      continue;
+    }
+    const original = existing.get(id);
+    for (const row of copies) {
+      const m = row.after;
+      m.id = id;
+      if (original && !row.before) {
+        row.before = original;
+        for (const k of row.missing) m[k] = original[k] || '';
+        if (original.x != null && m.x != null && world(original).every((n, i) => n === world(m)[i])) {
+          m.x = original.x;
+          m.y = original.y;
+        }
+      }
+      group(byID, id, row);
+    }
+  }
+  for (const group of byID.values()) settle(group, true);
+  return entries;
+}
+
+function changeText(before, after) {
+  const changes = [];
+  for (const [key, label] of Object.entries(fieldLabels)) {
+    const value = (m) =>
+      key === 'x'
+        ? m.x == null
+          ? '待定位'
+          : world(m).join(', ')
+        : key === 'type'
+          ? kinds[m.type][0]
+          : m[key] || '空';
+    if (!same(before, after, key === 'x' ? ['x', 'y'] : [key])) {
+      const a = value(before),
+        b = value(after);
+      changes.push(label + ' ' + (key === 'x' && a === b ? '坐标精度有变动' : a + ' → ' + b));
+    }
+  }
+  return changes.join('，');
+}
+
+function backupChanges(rows) {
+  const current = toMap(marks),
+    entries = [];
+  for (const after of rows) {
+    const before = current.get(after.id);
+    current.delete(after.id);
+    entries.push({ before, after, kind: !before ? 'add' : same(before, after) ? 'same' : 'update' });
+  }
+  for (const before of current.values()) entries.push({ before, kind: 'remove' });
+  return ['remove', 'update', 'add', 'same'].flatMap((kind) => entries.filter((e) => e.kind === kind));
+}
+
+function maintenanceReview(entries, labels, fileName, scope, controls, actions) {
+  const restoring = 'remove' in labels;
+  const groups = Object.fromEntries(Object.keys(labels).map((k) => [k, entries.filter((e) => e.kind === k)]));
+  const tabs = Object.entries(labels)
+    .map(
+      ([k, label]) =>
+        `<button data-kind-filter="${k}" aria-pressed="false" ${groups[k].length ? '' : 'disabled'}><span>${label} <b>${groups[k].length}</b></span></button>`,
+    )
+    .join('');
+  dialog(
+    restoring ? '恢复本机备份' : '确认导入',
+    `<div class="maintenance">
+      <div class="sourceFile">${icon(restoring ? 'archive' : 'file-spreadsheet')}<span>${esc(fileName)}</span></div>
+      <p class="scopeNote">${scope}</p>
+      <div class="auditTabs" role="group" aria-label="筛选明细">${tabs}</div>
+      <div class="auditHeading"><strong id="reviewLabel" aria-live="polite"></strong><small id="tapHint">点上方分类筛选</small>
+        <button id="reviewAll" class="link" hidden>显示全部</button>
+        ${groups.error?.length ? '<button id="issues" class="link">保存错误清单</button>' : ''}
+      </div>
+      <div id="filterHint" hidden></div>
+      <div id="reviewList" role="region" tabindex="0" aria-label="清单明细"></div>
+      <div id="reviewPaging" hidden><button id="reviewPrev">上一页</button><span id="reviewPage"></span><button id="reviewNext">下一页</button></div>
+      ${controls}
+      <div class="auditFoot">${actions}</div>
+      <div id="auditNotice" role="status"></div>
+    </div>`,
+  );
+  let activeKind = '',
+    page = 0;
+  const limit = 40;
+  function render() {
+    const list = groups[activeKind] || entries;
+    const pages = Math.ceil(list.length / limit);
+    $('reviewLabel').textContent = (labels[activeKind] || '全部') + '明细 · ' + list.length + ' 条';
+    $('reviewAll').hidden = !activeKind;
+    $('tapHint').hidden = !!activeKind || !entries.length;
+    $('filterHint').hidden = !activeKind;
+    $('filterHint').textContent = restoring
+      ? '分类只筛选明细，确认后替换全部标记。'
+      : '分类只筛选明细，导入范围以底部按钮为准。';
+    for (const b of all('[data-kind-filter]'))
+      b.setAttribute('aria-pressed', String(b.dataset.kindFilter === activeKind));
+    $('reviewList').innerHTML =
+      list
+        .slice(page * limit, (page + 1) * limit)
+        .map((row) => {
+          const m = row.after || row.before;
+          const name = row.name || m?.name || '未填名称';
+          const details =
+            row.reason ||
+            (row.kind === 'update'
+              ? changeText(row.before, row.after)
+              : [
+                  kinds[m.type][0],
+                  m.company,
+                  m.count && m.count + ' 人',
+                  m.business,
+                  m.x == null ? '待定位' : world(m).join(', '),
+                  m.address,
+                  m.note,
+                ]
+                  .filter(Boolean)
+                  .join(' · '));
+          const id = row.id || row.before?.id || (restoring ? row.after?.id : '');
+          return `<div data-review-row="${row.kind}">
+        <span>${labels[row.kind]}</span><div><b>${esc(name)}</b>
+        ${row.line ? '<small>第 ' + row.line + ' 行</small>' : ''}
+        <div>${esc(details)}</div>${id ? '<small>ID　' + esc(id) + '</small>' : ''}</div></div>`;
+        })
+        .join('') || '<p>备份与本机清单均为空</p>';
+    $('reviewList').scrollTop = 0;
+    $('reviewPaging').hidden = pages <= 1;
+    $('reviewPage').textContent = page + 1 + ' / ' + pages;
+    $('reviewPrev').disabled = !page;
+    $('reviewNext').disabled = page + 1 >= pages;
+  }
+  all('[data-kind-filter]').forEach(
+    (b) =>
+      (b.onclick = () => {
+        activeKind = b.dataset.kindFilter === activeKind ? '' : b.dataset.kindFilter;
+        page = 0;
+        render();
+      }),
+  );
+  act('reviewAll', () => {
+    activeKind = '';
+    page = 0;
+    render();
+  });
+  act('reviewPrev', () => {
+    page--;
+    render();
+  });
+  act('reviewNext', () => {
+    page++;
+    render();
+  });
+  act('cancelReview', () => modal.close());
+  act('current', () => {
+    backup();
+    $('auditNotice').textContent = '已发起备份下载，请在浏览器中确认文件已保存。';
+  });
+  render();
+  $('dismiss').focus({ preventScroll: true });
+}
+
+function previewImport(entries, filename) {
+  const items = (kind) => entries.filter((row) => row.kind === kind);
+  const adds = items('add').map((row) => row.after),
+    changes = items('update'),
+    skips = items('skip'),
+    bad = items('error');
+  const unplaced = adds.filter((m) => m.x == null).length;
+  const matched = skips.filter((row) => row.unchanged).length;
+  const moved = changes.filter(
+    (r) => r.before.name !== r.after.name && !same(r.before, r.after, ['x', 'y']),
+  ).length;
+  const count = adds.length + (moved ? 0 : changes.length);
+  maintenanceReview(
+    entries,
+    { add: '新增', update: '更新', skip: '重复', error: '错误' },
+    filename,
+    `跳过 ${skips.length} 条重复、${bad.length} 条有误的记录。${skips.length ? '本机相同 ' + matched + ' 条，表内重复 ' + (skips.length - matched) + ' 条。' : ''}${unplaced ? '新增中 ' + unplaced + ' 条待定位。' : ''}`,
+    changes.length
+      ? `${moved ? '<p class="changeWarning">' + moved + ' 条记录同时改名和移址，已暂停全部更新。若是新增，请清空对应 ID 后重新选择。</p>' : ''}
+      <label class="applyUpdates"><input type="checkbox" ${moved ? '' : 'checked'} id="applyUpdates">更新已有标记，空白字段保留原值</label>`
+      : '',
+    `<button id="current" class="link">先备份当前数据</button><button id="retry">重新选择</button>
+     <button id="cancelReview">取消</button><button id="accept" class="primary" ${count ? '' : 'disabled'}>导入 ${count} 条</button>`,
+  );
+  modal.classList.toggle('skipUpdates', !!moved);
+  if (bad.length)
+    act('issues', () => {
+      const lines = bad.map(
+        (r) =>
+          '第 ' + r.line + ' 行　' + (r.name || '未填名称') + (r.id ? ' · ' + r.id : '') + '　' + r.reason,
+      );
+      download(
+        new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/plain;charset=utf-8' }),
+        '导入错误清单.txt',
+      );
+    });
+  act('retry', importDialog);
+  if (changes.length)
+    $('applyUpdates').onchange = () => {
+      const n = adds.length + ($('applyUpdates').checked ? changes.length : 0);
+      $('accept').disabled = n === 0;
+      $('accept').textContent = '导入 ' + n + ' 条';
+      modal.classList.toggle('skipUpdates', !$('applyUpdates').checked);
+    };
+  act('accept', () => {
+    const updates = toMap($('applyUpdates')?.checked ? changes.map((c) => c.after) : []);
+    const changedRows = [...adds, ...updates.values()];
+    if (!changedRows.length) return;
+    marks = [...adds, ...marks.map((m) => updates.get(m.id) || m)];
+    recentIDs = new Set(changedRows.map((m) => m.id));
+    resetList();
+    state.pins = true;
+    state.types = [0, 1, 2, 3];
+    modal.close();
+    closeDetail();
+    cancelPick();
+    switchTab('marks');
+    drawer(true);
+    const points = adds.filter((m) => m.x != null);
+    if (points.length) {
+      const [l, t, r, b] = bounds(points.flatMap((m) => [m.x, m.y]));
+      cam = {
+        x: (l + r) / 2,
+        y: (t + b) / 2,
+        z: clamp(Math.min((W * 0.72) / (r - l || 1), (H * 0.65) / (b - t || 1)), minZoom(), 0.15),
+      };
+      lastExtent = '';
+      drawSoon();
+    }
+    changed(
+      `已保存 · 新增 ${adds.length} 条，更新 ${updates.size} 条，跳过 ${entries.length - changedRows.length} 条`,
+    );
+  });
+}
+
+function validateBackup(data) {
+  if (!data || data.version !== 1) throw Error('请选择本应用导出的 JSON 备份。');
+  if (data.city !== city.code) throw Error('备份城市不匹配，请选择' + city.city + '的备份。');
+  if (!validRows(data.marks) || data.marks.some((m) => !validMarkID(m.id)))
+    throw Error('标记的 ID 重复、格式有误或位置无效，请核对原始备份。');
+  const invalidCount = data.marks.find((m) => m.count && (m.count.length > 18 || !personCount(m.count)));
+  if (invalidCount) throw Error('「' + invalidCount.name + '」的人数格式无效，请核对原始备份。');
+  const s = data.state,
+    base = options();
+  const invalid = () => {
+    throw Error('备份的图层或视野设置无效，请换用完整的备份。');
+  };
+  if (
+    !s ||
+    !Array.isArray(s.types) ||
+    !s.types.every((t) => base.types.includes(t)) ||
+    !Array.isArray(s.nums) ||
+    !s.nums.every((n) => base.nums.includes(n)) ||
+    !Number.isFinite(s.alpha) ||
+    s.alpha < 0 ||
+    s.alpha > 100 ||
+    !['grid', 'area'].includes(s.mode) ||
+    !s.show ||
+    typeof s.show !== 'object' ||
+    Array.isArray(s.show) ||
+    !data.cam ||
+    !inRange(data.cam) ||
+    !Number.isFinite(data.cam.z) ||
+    data.cam.z <= 0 ||
+    !['', 'sites', 'urban', 'entire'].includes(data.extent ?? '')
+  )
+    invalid();
+  // Permit missing optional switches from older backups. Ignore unknown keys.
+  for (const key of Object.keys(base)) {
+    if (!Object.hasOwn(s, key) || key === 'show') continue;
+    if (typeof base[key] === 'boolean' && typeof s[key] !== 'boolean') invalid();
+    base[key] = s[key];
+  }
+  for (const key of Object.keys(base.show)) {
+    if (!Object.hasOwn(s.show, key)) continue;
+    if (typeof s.show[key] !== 'boolean') invalid();
+    base.show[key] = s.show[key];
+  }
+  return base;
+}
+
+async function restore(file) {
+  if (!file) return;
+  try {
+    if (file.size > 128 * 1024 * 1024) throw Error('文件超过 128 MB，请选择较小的备份。');
+    const d = JSON.parse((await file.text()).replace(/^\uFEFF/, ''));
+    const prefs = validateBackup(d);
+    const incoming = d.marks.map((m) =>
+      Object.fromEntries(['id', ...editable].filter((k) => Object.hasOwn(m, k)).map((k) => [k, m[k]])),
+    );
+    const entries = backupChanges(incoming);
+    const removed = entries.filter((e) => e.kind === 'remove').length;
+    const loss = removed
+      ? `<strong>将从本机移除 ${removed} 条。${incoming.length ? '' : '备份为空，将清空标记。'}</strong>`
+      : '';
+    maintenanceReview(
+      entries,
+      { add: '新增', update: '变更', remove: '移除', same: '相同' },
+      file.name,
+      `${esc(city.city)} · 当前 ${marks.length} 条 → 备份 ${incoming.length} 条。确认后替换全部标记。${loss}`,
+      '<label class="applyUpdates"><input type="checkbox" id="restoreView" checked>同时恢复图层和视野设置</label>',
+      '<button id="current" class="link">先备份当前数据</button><button id="cancelReview">取消</button><button id="confirm" class="primary">确认替换</button>',
+    );
+    act('confirm', () => {
+      if ($('restoreView').checked) {
+        state = prefs;
+        cam = { x: d.cam.x, y: d.cam.y, z: clamp(d.cam.z, minZoom(), 2.5) };
+        lastExtent = d.extent || '';
+      }
+      marks = incoming;
+      recentIDs.clear();
+      resetList();
+      modal.close();
+      cancelPick();
+      closeDetail();
+      changed('已恢复备份 · ' + marks.length + ' 条标记');
+      switchTab('marks');
+    });
+  } catch (e) {
+    dialog(
+      '无法恢复备份',
+      `<p id="restoreError" role="alert">${e instanceof SyntaxError ? '文件内容无法读取，请选择完整的 JSON 备份。' : esc(e.message)}本机数据未更改。</p>
+      <div class="formBtns"><button id="cancel">取消</button><button class="primary" id="retryRestore">重新选择</button></div>`,
+    );
+    act('cancel', () => modal.close());
+    act('retryRestore', () => {
+      modal.close();
+      $('restoreFile').click();
+    });
+  }
+}
+
 const modal = $('modal');
 function dialog(title, body) {
+  modal.classList.remove('skipUpdates');
   closeMenus();
   $('hover').hidden = true;
   modal.innerHTML =
@@ -4445,6 +6106,7 @@ function edit(item) {
  ${input('mName', '楼宇或地点名称 *', draft.name, 120, 'required placeholder="输入楼宇或地点名称"')}
  <div class="fields">${input('company', '公司名称', draft.company, 100)}${input('count', '人数', draft.count, 18, 'placeholder="如 200 或 200+"')}</div>
  ${input('business', '业务线', draft.business)}
+ ${movedFromSeed(draft) ? '<p class="note">已更换位置，请核对原地址与备注是否仍适用。</p>' : ''}
  ${input('address', '详细地址', draft.address, 250)}
  <div class="fields">${input('lng', '经度（WGS84）', lng, 18, 'inputmode="decimal"')}${input('lat', '纬度（WGS84）', lat, 18, 'inputmode="decimal"')}</div>
  <div class="split" style="margin:3px 0"><span>${located ? esc(district(item)?.name || city.city + '市界外') : '暂无坐标，可稍后定位'}</span><button class="link" type="button" id="again">地图选点</button></div>
@@ -4480,7 +6142,8 @@ function edit(item) {
       return ($('err').textContent = '请成对填写当前城市附近的经纬度，或在地图上重新选点。');
     if (draft.count && !personCount(draft.count))
       return ($('err').textContent = '人数请填数字，可带 + 或万，例如 200+。');
-    Object.assign(draft, x ? project(+x, +y) : { x: null, y: null });
+    if (!located || !x || +x !== lng || +y !== lat)
+      Object.assign(draft, x ? project(+x, +y) : { x: null, y: null });
     if (draft.id) marks = marks.map((m) => (m.id === draft.id ? draft : m));
     else {
       draft.id = uid();
@@ -4488,7 +6151,7 @@ function edit(item) {
     }
     modal.close();
     closeDetail();
-    filter = 'all';
+    resetList();
     state.pins = true;
     if (!state.types.includes(draft.type)) state.types.push(draft.type);
     changed('标记已保存');
@@ -4556,11 +6219,12 @@ function workbook(template) {
   const notes = XLSX.utils.aoa_to_sheet([
     ['填表说明', '请在第一个工作表填写数据，保留表头。'],
     ['楼宇名称', '必填。每个地点或业务主体填一行。'],
-    ['类型', '现有工区、竞品位置、候选工区、其他资源。留空默认现有工区。'],
-    ['经度及纬度', '使用 WGS84 十进制度。两列都留空时进入待定位清单，可在地图中补点。'],
+    ['类型', '现有工区、竞品位置、候选工区、其他资源。新增时留空默认现有工区。'],
+    ['经度及纬度', '使用 WGS84 十进制度。新增时都留空可稍后定位，按 ID 更新时都留空保留坐标。'],
     ['人数', '支持 200、200+、1.2万 等写法。'],
-    ['更新', '导出清单的标记ID请保留。无ID时按楼名、公司、类型、业务线和位置匹配。相同记录自动跳过。'],
+    ['更新', '新增留空 ID，更新请保留原 ID。无ID时按楼名、公司、类型、业务线和位置匹配。相同记录自动跳过。'],
     ['留空', '更新时空白字段保持原值。输入【清空】移除人数、地址、公司、业务线或备注。'],
+    ['重复与冲突', '同一标记的相同内容只写一次。内容不同则整组跳过。公式先粘贴为值。'],
     [],
     cols,
     ['示例大厦', '候选工区', '', '200+', '销售', '', '', '', '此行仅说明格式，不会导入。'],
@@ -4574,11 +6238,11 @@ function workbook(template) {
 function importDialog() {
   dialog(
     '导入 Excel',
-    `<p>在第一个工作表填写楼宇名称和类型，经纬度可留空。没有坐标的记录会进入「待定位」。</p>
+    `<p>在首个工作表填写楼宇名称和类型。新增请留空标记 ID，更新请保留原 ID。</p>
  <button class="importBox" id="browse">${icon('upload')} 选择或拖入 Excel 文件</button>
  <div class="split"><span>.xlsx、.xls 或 UTF-8 CSV · 32 MB 以内</span><button class="link" id="template">下载 Excel 模板</button></div>
- <p class="note">支持现有工区、竞品位置、候选工区和其他资源。类型为空时归为现有工区。坐标使用 WGS84，经度在前、纬度在后。</p>
- <p class="note">文件只在当前浏览器读取。优先按标记 ID 匹配。更新时留空沿用原值，输入【清空】移除指定文字或人数。</p><p id="err" class="error"></p>`,
+ <p class="note">支持现有工区、竞品位置、候选工区和其他资源。新增时类型为空默认现有工区。坐标使用 WGS84，经度在前、纬度在后。</p>
+ <p class="note">文件只在当前浏览器读取。新增不填坐标可稍后定位。更新时留空沿用原值。输入【清空】可移除公司、人数、业务线、地址或备注。</p><p id="err" class="error"></p>`,
   );
   act('template', () => saveExcel(true));
   act('browse', () => $('file').click());
@@ -4598,122 +6262,16 @@ function signature(m) {
   const coords = m.x == null ? ['', m.address || ''] : world(m).map((n) => n.toFixed(5));
   return JSON.stringify([m.name, m.company || '', m.type, m.business || '', ...coords]);
 }
-async function parseRows(rows) {
-  const header = rows.findIndex((r) => r.some((s) => String(s).trim()));
-  if (header < 0) throw Error('文件中没有表头或数据。');
-  const heads = rows[header].map((v) => clean(String(v)).replace(/[*＊]/g, ''));
-  const indices = fields.map((f, i) => heads.findIndex((t) => [cols[i], ...synonyms[i]].includes(t)));
-  if (indices[0] < 0) throw Error('首行缺少「楼宇名称」列，请参考模板。');
-  const idColumn = heads.findIndex((t) => ['标记id', '记录id'].includes(t));
-  const existing = toMap(marks),
-    bySignature = new Map();
-  for (const m of marks) {
-    const k = signature(m);
-    bySignature.set(k, bySignature.has(k) ? null : m);
-  }
-  const valid = [],
-    changes = [],
-    bad = [],
-    seen = new Map();
-  let skips = 0;
-  function parse(r, i) {
-    if (!r.some((s) => String(s).trim())) return;
-    const err = (s) => bad.push('第 ' + (header + i + 2) + ' 行　' + s);
-    const v = Object.fromEntries(fields.map((f, k) => [f, String(r[indices[k]] ?? '').trim()]));
-    const id = String(r[idColumn] ?? '').trim();
-    if (id && (id.length > 120 || !/^[a-zA-Z0-9._:-]+$/.test(id))) return err('标记 ID 不正确');
-    const known = existing.get(id);
-    if (known && !v.kind) v.kind = kinds[known.type][0];
-    const supplied = new Set(fields.filter((k) => v[k]));
-    for (const k of ['count', 'company', 'business', 'address', 'note']) {
-      if (v[k] === '【清空】') v[k] = '';
-      else if (known && !v[k]) v[k] = known[k] || '';
-    }
-    const type = [
-      ['', '工区', '现有', '自有工区', '我方工区', '本方工区'],
-      ['竞品', '竞品工区', '竞争对手'],
-      ['候选', '候选位置', '建议新拓位置', '新拓工区'],
-      ['其他', '资源'],
-    ].findIndex((a, j) => [...a, kinds[j][0]].includes(v.kind));
-    if (!v.name) return err('缺少楼宇名称');
-    if (type < 0) return err('未知类型「' + v.kind + '」');
-    if (
-      v.name.length > 120 ||
-      v.note.length > 1000 ||
-      v.company.length > 100 ||
-      v.address.length > 250 ||
-      v.business.length > 120
-    )
-      return err('文字过长，请精简后导入');
-    if (v.count) {
-      v.count = v.count.replace(/[,，人\s]/g, '');
-      if (!personCount(v.count) || v.count.length > 18) return err('人数格式有误');
-    }
-    if ((v.lng || v.lat) && (!v.lng || !v.lat || !inRange(project(+v.lng, +v.lat))))
-      return err('经纬度不完整或超出当前城市附近范围');
-    const pt = v.lng ? project(+v.lng, +v.lat) : { x: null, y: null };
-    delete v.lng;
-    delete v.lat;
-    delete v.kind;
-    const m = { ...v, ...pt, id: id || uid(), type };
-    if (known && !supplied.has('lng')) {
-      m.x = known.x;
-      m.y = known.y;
-    }
-    const signatureKey = signature(m);
-    const target = known || (!id && bySignature.get(signatureKey));
-    if (!id && target === null) return err('同位置存在多条记录，请用导出清单的标记 ID 指定');
-    if (target) {
-      m.id = target.id;
-      // Old spreadsheets have no ID and round coordinates to six decimals.
-      if (target.x != null && m.x != null && world(target).every((n, i) => n === world(m)[i])) {
-        m.x = target.x;
-        m.y = target.y;
-      }
-      for (const k of ['count', 'company', 'business', 'address', 'note'])
-        if (!supplied.has(k)) m[k] = target[k] || '';
-    }
-    const k = target || id ? 'id:' + m.id : signatureKey;
-    if (seen.has(k)) {
-      if (!same(seen.get(k), m)) return err('同一标记在表中存在不同内容，请合并后导入');
-      skips++;
-      return;
-    }
-    seen.set(k, m);
-    if (!target) valid.push(m);
-    else if (same(target, m)) skips++;
-    else changes.push({ before: target, after: m });
-  }
-  for (let i = header + 1; i < rows.length; i++) {
-    parse(rows[i], i - header - 1);
-    if ((i - header) % 1000 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
-  }
-  return { valid, changes, bad, skips };
-}
-function describeChange({ before, after }) {
-  const changes = [];
-  for (const k of Object.keys(fieldLabels)) {
-    const val = (m) =>
-      k === 'x'
-        ? m.x === null
-          ? '待定位'
-          : world(m).join(', ')
-        : k === 'type'
-          ? kinds[m.type][0]
-          : m[k] || '空';
-    if (val(before) !== val(after)) changes.push(fieldLabels[k] + ' ' + val(before) + ' → ' + val(after));
-  }
-  return '<div><b>' + esc(before.name) + '</b>　' + esc(changes.join('，')) + '</div>';
-}
 async function saveExcel(template) {
   if (progressive && !(await progressive.excel())) return;
   download(workbook(template), city.city + (template ? '工区标记模板.xlsx' : '工区标记.xlsx'));
 }
 async function readExcel(file) {
   if (!file) return;
+  const selected = $('browse');
   try {
     if (file.size > 32 * 1024 * 1024) throw Error('文件超过 32 MB，请拆分后导入。');
-    const selected = $('browse');
+
     if (!selected || selected.disabled) return;
     if (progressive && !(await progressive.excel())) return;
     if (!modal.open || selected !== $('browse') || selected.disabled) return;
@@ -4726,7 +6284,7 @@ async function readExcel(file) {
       type: csv ? 'string' : 'array',
       raw: true,
       cellHTML: false,
-      cellFormula: false,
+      cellFormula: true,
       sheetRows: 100002,
       sheets: 0,
     });
@@ -4736,196 +6294,25 @@ async function readExcel(file) {
     if (range.e.r > 100000 || range.e.c > 99)
       throw Error('单次最多导入 100,000 条、100 列。请整理后分批导入。');
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true, blankrows: true });
-    const { valid, changes, bad, skips } = await parseRows(rows);
+    const entries = await parseRows(rows, XLSX.utils.decode_range(ws['!ref']), ws);
     if (!modal.open || current !== $('browse')) return;
-    let unplaced = valid.filter((p) => p.x == null).length;
-    dialog(
-      '确认导入',
-      `<p>可新增 <b>${valid.length}</b> 条，其中 ${unplaced} 条待定位。可更新 <b>${changes.length}</b> 条。跳过 ${skips} 条重复、${bad.length} 条有误的记录。</p>
-   ${changes.length ? '<label class="applyUpdates"><input type="checkbox" checked id="applyUpdates"> 更新已有标记（空白字段保留原值）</label>' : ''}
-   <div class="review">${changes.slice(0, 80).map(describeChange).join('')}${bad
-     .slice(0, 80)
-     .map((s) => '<div class="error">' + esc(s) + '</div>')
-     .join('')}${valid
-     .slice(0, 80)
-     .map(
-       (m) =>
-         `<div>${esc(m.name)}　${kinds[m.type][0]} · ${m.x == null ? '待定位' : district(m)?.name || '市界外'}</div>`,
-     )
-     .join('')}</div>
-   ${Math.max(valid.length, bad.length, changes.length) > 80 ? '<p class="note">各预览前 80 行</p>' : ''}
-   <div class="formBtns">${bad.length ? '<button id="issues" class="link">保存错误清单</button><span class="grow"></span>' : ''}<button id="retry">重新选择</button><button id="accept" class="primary" ${valid.length + changes.length ? '' : 'disabled'}>导入 ${valid.length + changes.length} 条</button></div>`,
-    );
-    if (bad.length)
-      act('issues', () =>
-        download(new Blob([bad.join('\n')], { type: 'text/plain;charset=utf-8' }), '导入错误清单.txt'),
-      );
-    act('retry', importDialog);
-    if (changes.length)
-      $('applyUpdates').onchange = () => {
-        const n = valid.length + ($('applyUpdates').checked ? changes.length : 0);
-        $('accept').disabled = n === 0;
-        $('accept').textContent = '导入 ' + n + ' 条';
-      };
-    act('accept', () => {
-      const updates = toMap($('applyUpdates')?.checked ? changes.map((c) => c.after) : []);
-      marks = [...valid, ...marks.map((m) => updates.get(m.id) || m)];
-      filter = 'all';
-      state.pins = true;
-      state.types = [0, 1, 2, 3];
-      modal.close();
-      closeDetail();
-      cancelPick();
-      switchTab('marks');
-      drawer(true);
-      const points = valid.filter((m) => m.x != null);
-      if (points.length) {
-        const [l, t, r, b] = bounds(points.flatMap((m) => [m.x, m.y]));
-        cam = {
-          x: (l + r) / 2,
-          y: (t + b) / 2,
-          z: clamp(Math.min((W * 0.72) / (r - l || 1), (H * 0.65) / (b - t || 1)), minZoom(), 0.15),
-        };
-        lastExtent = '';
-        drawSoon();
-      }
-      changed(`已保存 · 新增 ${valid.length} 条，更新 ${updates.size} 条，${unplaced} 条待定位`);
-    });
+    previewImport(entries, file.name);
   } catch (e) {
-    if (!modal.open || !$('browse')) return;
+    if (!modal.open || selected !== $('browse')) return;
     importDialog();
     $('err').textContent = '读取失败。' + e.message.slice(0, 150);
   }
 }
-function exportImage() {
-  closeMenus();
-  const c = document.createElement('canvas'),
-    s = clamp(3800 / W, 1, 3);
-  c.width = W * s;
-  c.height = (H + 78) * s;
-  const g = c.getContext('2d');
-  g.save();
-  g.scale(s, s);
-  g.fillStyle = '#fff';
-  g.fillRect(0, 0, W, H + 78);
-  g.beginPath();
-  g.rect(0, 0, W, H);
-  g.clip();
-  const before = hits;
-  paint(g, s, true);
-  hits = before;
-  g.restore();
-  g.scale(s, s);
-  g.fillStyle = '#243942';
-  g.font = 'bold 14px ' + F;
-  g.fillText(city.city + '市 · 工区选址地图', 12, H + 23);
-  g.font = '11px ' + F;
-  if (state.pop) {
-    g.fillText((state.mode === 'area' ? '七普区县密度' : '网格估算密度') + '（人/km²）', 12, H + 44);
-    const n = Math.min(58, (W - 156) / 6);
-    colors.forEach((v, i) => {
-      g.fillStyle = v;
-      g.fillRect(146 + i * n, H + 32, n, 11);
-      g.fillStyle = '#344';
-      g.font = '10px ' + F;
-      g.fillText(String(cuts[i]) + (i === 5 ? '+' : ''), 146 + i * n, H + 55, n);
-    });
-  }
-  g.fillStyle = '#4d6368';
-  g.font = '10px ' + F;
-  g.fillText(
-    '© OpenStreetMap contributors · ODbL   |   DataV  ·  City Population 2020  ·  JRC GHS-POP 2020（校准）',
-    12,
-    H + 70,
-    W - 20,
-  );
-  if (W > 635 && state.pins) {
-    g.font = '12px ' + F;
-    kinds.forEach(([v, color], i) => {
-      if (state.types.includes(i)) {
-        g.fillStyle = color;
-        g.fillRect(230 + i * 98, H + 12, 9, 9);
-        g.fillText(v, 244 + i * 98, H + 22);
-      }
-    });
-  }
-  const size = parseFloat($('scale').style.width);
-  g.fillStyle = '#14272d';
-  g.fillRect(W - size - 15, H - 13, size, 2);
-  g.font = '12px ' + F;
-  g.fillText($('scale').textContent, W - size - 15, H - 18);
-  c.toBlob((blob) =>
-    blob ? download(blob, city.city + '选址地图.png') : notify('图片导出失败，请缩小窗口重试'),
-  );
-}
 function backup() {
   closeMenus();
+  const now = new Date();
+  const timestamp = new Date(+now - now.getTimezoneOffset()*60000).toISOString().slice(0,-1).replace('T','_').replaceAll(':','-');
   download(
     new Blob([JSON.stringify({ city: city.code, version: 1, marks, state, cam, extent: lastExtent })], {
       type: 'application/json',
     }),
-    city.city + '选址备份-' + new Date().toISOString().slice(0, 10) + '.json',
+    city.city + '选址备份-' + timestamp + '.json',
   );
-}
-async function restore(file) {
-  if (!file) return;
-  try {
-    if (file.size > 128 * 1024 * 1024) throw Error();
-    const d = JSON.parse(await file.text()),
-      s = d.state;
-    if (
-      d.city !== city.code ||
-      d.version !== 1 ||
-      !validRows(d.marks) ||
-      !s ||
-      !Array.isArray(s.types) ||
-      !s.types.every((t) => [0, 1, 2, 3].includes(t)) ||
-      !Array.isArray(s.nums) ||
-      !s.nums.every((n) => metro.some((l) => l.num === n)) ||
-      !Number.isFinite(s.alpha) ||
-      s.alpha < 0 ||
-      s.alpha > 100 ||
-      !['grid', 'area'].includes(s.mode) ||
-      typeof s.show !== 'object' ||
-      !s.show ||
-      !inRange(d.cam) ||
-      !Number.isFinite(d.cam.z)
-    )
-      throw Error();
-    dialog(
-      '恢复本机备份',
-      `<p>备份中有 ${d.marks.length} 条标记，将替换当前的 ${marks.length} 条标记和地图设置。可先下载当前备份。</p><div class="formBtns"><button id="current">先备份当前数据</button><button id="confirm" class="primary">确认替换</button></div>`,
-    );
-    act('current', backup);
-    act('confirm', () => {
-      marks = d.marks.map(({ id, name, type, x, y, address, count, business, note, company }) => ({
-        id,
-        name,
-        type,
-        x,
-        y,
-        address,
-        count,
-        business,
-        note,
-        company,
-      }));
-      const base = options();
-      for (let k of Object.keys(base)) if (Object.hasOwn(s, k)) base[k] = s[k];
-      state = base;
-      cam = d.cam;
-      cam.z = clamp(cam.z, minZoom(), 2.5);
-      lastExtent = d.extent || '';
-      filter = 'all';
-      modal.close();
-      cancelPick();
-      closeDetail();
-      changed('已恢复备份');
-      switchTab('marks');
-    });
-  } catch (e) {
-    notify('备份格式不符，请选择本应用导出的当前城市 JSON 备份');
-  }
 }
 function about() {
   dialog(
@@ -4946,9 +6333,13 @@ function fileEvents() {
     closeMenus();
     saveExcel(false);
   });
-  act('image', async () => {
-    if (progressive && !(await progressive.ready())) return;
-    exportImage();
+  act('image', () => {
+    closeMenus();
+    saveReport($('image'), null, '选址地图', mapReport);
+  });
+  act('report', () => {
+    closeMenus();
+    openComparison(null, true);
   });
   act('backup', backup);
   act('restore', () => {
